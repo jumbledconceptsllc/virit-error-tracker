@@ -274,7 +274,7 @@ async function load(){
    `etBoard live in ${ms} ms · ${res.summary} · severity counts counted from returned rows (ViRit flows have no arithmetic — that is finding VIR-M-012)`;
   document.getElementById("programs").innerHTML=PROGRAMS.map(p=>
    `<p><b>${p.number}. ${esc(p.name)}</b> (${p.components} components · ${p.tables_count} tables · ${p.flows_count} flows)<br>
-    ${esc(p.headline)}<br><a href="${esc(p.demo_url)}">live demo</a> · <a href="${esc(p.repo_url)}">repo + findings</a></p>`).join("");
+    ${esc(p.headline)}<br><a href="${esc(p.demo_url)}" target="_blank" rel="noopener">live demo</a> · <a href="${esc(p.repo_url)}" target="_blank" rel="noopener">repo + findings</a></p>`).join("");
  }catch(e){c.innerHTML=`<div class="count err">${esc(e.message)}</div>`;}
  renderCharts(); renderRows();
 }
@@ -284,7 +284,7 @@ async function detail(code){
  const where=f.programs.length?
   `<p>Hit <b>${f.programs.length} of 12 programs</b> (${f.occurrence_count} occurrence(s) recorded):</p><ul>`+
   f.programs.map(n=>{const p=PROG[n];
-   return `<li><b>#${n} ${esc(p.name)}</b> — <a href="${esc(p.repo_url)}">repo (code + findings.md)</a> · <a href="${esc(p.demo_url)}">live demo</a></li>`;}).join("")+"</ul>"
+   return `<li><b>#${n} ${esc(p.name)}</b> — <a href="${esc(p.repo_url)}" target="_blank" rel="noopener">repo (code + findings.md)</a> · <a href="${esc(p.demo_url)}" target="_blank" rel="noopener">live demo</a></li>`;}).join("")+"</ul>"
   :`<p><b>Stress test only</b> — Dec 17, 2026 mega-stack test, no single program repo. Context: ${esc(f.contexts.join("; "))}</p>`;
  document.getElementById("detailBody").innerHTML=
  `<div class="detail">
