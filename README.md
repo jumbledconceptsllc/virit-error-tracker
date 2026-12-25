@@ -11,6 +11,20 @@ no email/SMS/push to real recipients, no external service credentials.
 **Status: prepared Dec 24, 2026. NOT yet shared with Tony. Nothing has been sent.**
 Joel approves the exact wording and sends it himself.
 
+## How to read this (30 seconds)
+
+This is a scoreboard of every problem found testing ViRit. Twelve different
+programs were built and run end to end; everything that broke was merged
+into **30 findings**. Severity: **S0** = work lost, fix first; **S1** =
+serious, a real customer gets stuck or data leaks; **S2** = important,
+workarounds exist but every builder pays; **S3** = polish. **Occurrences**
+count every time a finding repeated in another program — high occurrences
+means platform-wide, not a one-off. Status *open* = still broken at last
+test; *open-unproven* = not proven either way, not claimed broken. The
+people and money inside the test programs are fake; the errors are real.
+The live board runs on a ViRit stack itself — the platform recording its
+own errors. **Not yet shared with Tony.**
+
 ## Contents
 
 - `findings.json` — source of truth: 30 deduplicated findings

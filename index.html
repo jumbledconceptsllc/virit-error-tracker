@@ -19,6 +19,37 @@ tr.row{cursor:pointer}tr.row:hover{background:#273449}pre{background:#030712;bor
 tracked per program. This board is live on a ViRit stack (16 components, 7 tables, 7 flows) seeded from
 the repo source data. Fake test data only. Prepared Dec 24, 2026 — not yet shared with Tony.</p>
 
+<div class="card">
+<h2 style="margin-top:0">How to read this page (30 seconds)</h2>
+<p><b>What this is:</b> a scoreboard of every problem found while testing ViRit. We built 12 different
+programs on ViRit (field service, clinic, marketplace, insurance, and 8 more), ran each one end to end,
+and wrote down everything that broke, misbehaved, or surprised us. Similar problems were merged into
+<b>30 findings</b> — that is the list below.</p>
+<p><b>The big numbers</b> are how many findings sit at each severity:</p>
+<ul>
+<li><span class="s0"><b>S0</b></span> — worst. Work was lost. Fix first. (1 finding)</li>
+<li><span class="s1"><b>S1</b></span> — serious. A real customer would hit this and get stuck, leak data, or lose trust. (10)</li>
+<li><span class="s2"><b>S2</b></span> — important. Workarounds exist, but every builder pays for them. (13)</li>
+<li><span class="s3"><b>S3</b></span> — polish. Confusing, slow, or rough edges. (6)</li>
+</ul>
+<p><b>"Occurrences" (139)</b> counts every time a finding showed up again in another program. A finding
+with 11 occurrences is not a one-off — it is platform-wide. High occurrence + high severity = fix first.</p>
+<p><b>Status:</b> <i>open</i> = still broken at last test. <i>open-unproven</i> = we could not prove it
+either way yet, so we do not claim it is broken. When a fix ships, we retest the exact same steps and
+mark it <i>fixed</i> — or <i>regressed</i> if it comes back.</p>
+<p><b>Click any row</b> to see what we tested, what should have happened, what actually happened, the
+evidence (exact errors and timings), which programs it hit, and the suggested fix.</p>
+<p><b>Fake data:</b> the people, patients, tenants, and money inside the 12 test programs are invented —
+no real customers, no real charges, nothing private. The errors themselves are real.</p>
+<p><b>Coverage map</b> (further down) shows what kinds of programs have been tested so far and what is
+planned next, out of 100 available stacks. Rows are program shapes (widget, tool, web app, phone app,
+automation, portal, integration); columns are business areas. Bold = built and tested, +n = planned.</p>
+<p><b>For Tony:</b> the same data is in this repo as <a href="virit-findings.sql">virit-findings.sql</a>
+(load it into Postgres with one command) and <a href="findings.json">findings.json</a>. This page itself
+runs live on a ViRit stack — the platform recording its own errors.</p>
+<p><b>Not yet shared with Tony.</b> Prepared Dec 24, 2026; Joel approves and sends it himself.</p>
+</div>
+
 <div class="card"><div class="counts" id="counts"><div class="count">loading live board…</div></div>
 <p class="sub" id="boardMeta"></p>
 <button id="reload">Reload board</button><button class="alt" id="exportBtn">Export summary (PDF + QR flow)</button>
