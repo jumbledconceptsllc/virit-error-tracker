@@ -4,11 +4,14 @@
 -- 30 deduplicated open findings (S0:1 S1:10 S2:13 S3:6) across 12 cohesive
 -- programs + Dec 17, 2026 stress test. Fake test data only.
 -- Import:  psql -d <your_database> -f virit-findings.sql
--- Re-running drops and recreates these four tables (idempotent-ish).
+-- Re-running drops and recreates these seven tables (idempotent-ish).
 -- Occurrences: one row per program where the report states recurrence;
 -- program_number NULL rows are stress-test / context observations.
 -- Rechecks table ships empty: log fix verifications there going forward.
 BEGIN;
+DROP TABLE IF EXISTS planned_stacks;
+DROP TABLE IF EXISTS allocation;
+DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS rechecks;
 DROP TABLE IF EXISTS occurrences;
 DROP TABLE IF EXISTS findings;
@@ -245,4 +248,67 @@ INSERT INTO occurrences (finding_id, program_number, context) VALUES ('VIR-M-030
 --     FROM findings f LEFT JOIN occurrences o ON o.finding_id = f.id
 --     GROUP BY f.id, f.severity ORDER BY programs_hit DESC, f.id;
 --   SELECT * FROM findings WHERE status = 'open' AND severity IN ('S0','S1');
+
+-- Category map (Dec 24, 2026): shape x domain x buyer. 13 built stacks
+-- (12 programs + tracker, all web apps), 87 of 100 remaining allocated,
+-- Phase 2 = 24 named planned stacks, then recheck fixes before Phase 3.
+CREATE TABLE categories (
+  code TEXT PRIMARY KEY, program_name TEXT NOT NULL, shape TEXT NOT NULL,
+  domain TEXT NOT NULL, buyer TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'built'
+);
+CREATE TABLE allocation (
+  shape TEXT PRIMARY KEY, planned_count INTEGER NOT NULL, phase TEXT NOT NULL, examples TEXT NOT NULL
+);
+CREATE TABLE planned_stacks (
+  code TEXT PRIMARY KEY, name TEXT NOT NULL, shape TEXT NOT NULL, domain TEXT NOT NULL,
+  buyer TEXT NOT NULL, phase TEXT NOT NULL, group_name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'planned'
+);
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P01', 'Field Service Operations', 'web app', 'operations', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P02', 'IT Helpdesk / Asset / Access Governance', 'web app', 'people', 'enterprise IT', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P03', 'IoT Cold-Chain Monitoring', 'web app', 'physical/IoT', 'enterprise IT', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P04', 'Multi-Vendor Marketplace + Game/Loyalty', 'web app', 'customer-facing', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P05', 'Clinic Scheduling / Intake / Records / Referrals', 'web app', 'regulated', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P06', 'Municipal Permits / Inspections / Public Records', 'web app', 'regulated', 'government', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P07', 'Manufacturing Quality / Traceability / Recall', 'web app', 'operations', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P08', 'Education Cohort / Assessment / Credentials', 'web app', 'people', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P09', 'Property Operations / Leasing / Maintenance', 'web app', 'physical/IoT', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P10', 'Conference / Live Events', 'web app', 'content', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P11', 'Media Localization / Content Ops', 'web app', 'content', 'SMB', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('P12', 'Insurance Claims Intake / Evidence / Adjudication', 'web app', 'money', 'enterprise IT', 'built');
+INSERT INTO categories (code, program_name, shape, domain, buyer, status) VALUES ('TRK', 'ViRit Error Tracker', 'web app', 'data/AI', 'internal', 'built');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('widget', 12, 'Phase 2: 7 (incl. CRM lead capture), Phase 3: 5', 'booking, quote calculator, status lookup, review badge, lead capture, payment button, search box, chat bubble, countdown, survey, map locator, credential badge');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('tool', 12, 'Phase 2: 6, Phase 3: 6', 'OCR extractor, document converter, QR studio, invoice generator, image resizer, CSV cleaner, password/ID generator, slug/SEO checker, PDF merge/split, transcript summarizer, unit/money converter, signature pad');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('web app', 12, 'Phase 2: 1 (CRM flagship), Phase 3: 11', 'CRM flagship, ERP, POS, HRIS/recruiting, legal case, nonprofit donors, restaurant ops, construction, agriculture, fleet, accounting, support desk');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('phone/PWA', 8, 'Phase 2: 3, Phase 3: 5', 'field tech, proof-of-delivery, inspection photos, shift clock-in, inventory count, patient check-in, event ticket wallet, home-services booking');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('automation/agent', 10, 'Phase 2: 5 (incl. CRM follow-up), Phase 3: 5', 'lead follow-up, nightly reports, stock/price watcher, invoice chaser, review responder, appointment reminders, data sync/ETL, inbox triage, contract renewal watcher, social scheduler');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('portal', 8, 'Phase 2: 1 (CRM customer portal), Phase 3: 7', 'customer orders, tenant, patient, student, vendor, employee, client documents, member');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('integration', 8, 'Phase 2: 1 (CRM Sheets/QuickBooks hub), Phase 3: 7', 'GitHub, Shopify, Slack, WhatsApp, Google Sheets, QuickBooks, Stripe, webhook hub');
+INSERT INTO allocation (shape, planned_count, phase, examples) VALUES ('reserve', 17, 'held throughout', 'rechecks, scratch, Tony-requested repros, replacements — never plan to zero');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-01', 'Booking widget', 'widget', 'customer-facing', 'SMB', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-02', 'Quote calculator widget', 'widget', 'sales/CRM', 'SMB', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-03', 'Status lookup widget', 'widget', 'operations', 'SMB', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-04', 'Review badge widget', 'widget', 'customer-facing', 'SMB', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-05', 'Payment button widget', 'widget', 'money', 'SMB', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-06', 'Search box widget', 'widget', 'developer', 'developer', 'Phase 2', 'widgets', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-07', 'OCR extractor tool', 'tool', 'data/AI', 'SMB', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-08', 'Document converter tool', 'tool', 'developer', 'developer', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-09', 'QR studio tool', 'tool', 'developer', 'consumer', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-10', 'Invoice generator tool', 'tool', 'money', 'SMB', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-11', 'Image resizer tool', 'tool', 'content', 'consumer', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-12', 'CSV cleaner tool', 'tool', 'data/AI', 'SMB', 'Phase 2', 'tools', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-13', 'CRM flagship', 'web app', 'sales/CRM', 'SMB', 'Phase 2', 'CRM suite', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-14', 'Lead-capture widget', 'widget', 'sales/CRM', 'SMB', 'Phase 2', 'CRM suite', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-15', 'Customer portal', 'portal', 'sales/CRM', 'consumer', 'Phase 2', 'CRM suite', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-16', 'Lead follow-up automation', 'automation/agent', 'sales/CRM', 'SMB', 'Phase 2', 'CRM suite', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-17', 'Sheets/QuickBooks integration hub', 'integration', 'sales/CRM', 'SMB', 'Phase 2', 'CRM suite', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-18', 'Field tech phone app', 'phone/PWA', 'operations', 'SMB', 'Phase 2', 'phone', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-19', 'Proof-of-delivery phone app', 'phone/PWA', 'operations', 'SMB', 'Phase 2', 'phone', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-20', 'Inspection photos phone app', 'phone/PWA', 'physical/IoT', 'SMB', 'Phase 2', 'phone', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-21', 'Nightly reports automation', 'automation/agent', 'data/AI', 'SMB', 'Phase 2', 'automations', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-22', 'Invoice chaser automation', 'automation/agent', 'money', 'SMB', 'Phase 2', 'automations', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-23', 'Appointment reminders automation', 'automation/agent', 'customer-facing', 'SMB', 'Phase 2', 'automations', 'planned');
+INSERT INTO planned_stacks (code, name, shape, domain, buyer, phase, group_name, status) VALUES ('PLAN-24', 'Review responder automation', 'automation/agent', 'customer-facing', 'SMB', 'Phase 2', 'automations', 'planned');
+--   SELECT shape, sum(planned_count) FROM allocation GROUP BY shape;  -- totals 87
+--   SELECT shape, domain, count(*) FROM categories GROUP BY shape, domain;
 COMMIT;

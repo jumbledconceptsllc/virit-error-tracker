@@ -14,18 +14,25 @@ Joel approves the exact wording and sends it himself.
 ## Contents
 
 - `findings.json` — source of truth: 30 deduplicated findings
-  (**S0: 1, S1: 10, S2: 13, S3: 6**), the 12 programs, and per-program
-  occurrence rows showing which errors repeated where.
+  (**S0: 1, S1: 10, S2: 13, S3: 6**), the 12 programs, per-program
+  occurrence rows showing which errors repeated where, and the approved
+  category map (shape × domain × buyer; 13 built stacks, 87 of 100
+  remaining allocated, 24 named Phase 2 planned stacks).
 - `virit-findings.sql` — the same data as a Postgres-compatible database
   Tony can create anywhere.
 - `index.html` — live board frontend for the ViRit error-tracker stack
-  (`virit-error-tracker`, 16 components, 5 tables, 7 flows), seeded from
+  (`virit-error-tracker`, 16 components, 7 tables, 7 flows), seeded from
   `findings.json`: severity counts, filterable findings, detail with
   occurrences, search, program links, SQL download. The live stack holds
   139 occurrence rows: the 132 source occurrences plus 7 dogfooding
   occurrences recorded while building the tracker itself (Flagsmith 503
   after 75,359ms, Feb 30 valid, no auto-index, schema discovery, cold
-  latency, no flow arithmetic, caller-maintained audit).
+  latency, no flow arithmetic, caller-maintained audit). The board also
+  shows the coverage matrix (shape × domain, built vs Phase 2 planned)
+  and allocation bars for the remaining 87 stacks; that section is static
+  from the approved map, with the same rows seeded in the tracker's
+  `et_categories` (13 built) and `et_planned` (8 allocation + 24 planned)
+  tables.
 - Full narrative report: `virit-master-report-for-tony-dec24.md`
   (agent-readable; severities, exact errors, recurrence counts, open
   questions). Each program repo also carries its own `findings.md`.
@@ -36,9 +43,11 @@ Joel approves the exact wording and sends it himself.
 psql -d <your_database> -f virit-findings.sql
 ```
 
-Creates four tables — `programs`, `findings`, `occurrences`, `rechecks` —
-and loads 12 programs, 30 findings, and their occurrence rows. Re-running
-drops and recreates those four tables, so it is safe to re-import a newer
+Creates seven tables — `programs`, `findings`, `occurrences`, `rechecks`,
+`categories`, `allocation`, `planned_stacks` — and loads 12 programs,
+30 findings, their occurrence rows, 13 built-stack category rows, the
+87-stack allocation, and 24 named Phase 2 planned stacks. Re-running
+drops and recreates those seven tables, so it is safe to re-import a newer
 snapshot. `rechecks` ships empty: log fix verifications there
 (`fixed` / `still_broken` / `regressed` / `unproven`, with date and latency).
 
@@ -54,6 +63,11 @@ GROUP BY f.id, f.severity, f.area
 ORDER BY programs_hit DESC, f.id;
 
 SELECT * FROM findings WHERE status = 'open' AND severity IN ('S0', 'S1');
+
+-- Coverage: built stacks by shape/domain; allocation totals 87
+SELECT shape, domain, count(*) FROM categories GROUP BY shape, domain;
+SELECT shape, planned_count FROM allocation ORDER BY planned_count DESC;
+SELECT group_name, count(*) FROM planned_stacks GROUP BY group_name;
 ```
 
 ## Reading the data
