@@ -1,0 +1,74 @@
+# ViRit Error Tracker — source data
+
+Compiled, deduplicated error list from ViRit testing: the Dec 17, 2026 stress
+test (12 mega-stacks, all 78 components) plus 12 cohesive programs built
+Dec 17–24, 2026 across opposite ends of the buyer spectrum (field service,
+IT governance, cold-chain, marketplace, clinic, municipal permits,
+manufacturing recall, education credentials, property operations, conference,
+media localization, insurance claims). Fake test data only; no real charges,
+no email/SMS/push to real recipients, no external service credentials.
+
+**Status: prepared Dec 24, 2026. NOT yet shared with Tony. Nothing has been sent.**
+Joel approves the exact wording and sends it himself.
+
+## Contents
+
+- `findings.json` — source of truth: 30 deduplicated findings
+  (**S0: 1, S1: 10, S2: 13, S3: 6**), the 12 programs, and per-program
+  occurrence rows showing which errors repeated where.
+- `virit-findings.sql` — the same data as a Postgres-compatible database
+  Tony can create anywhere.
+- `index.html` — live board frontend for the ViRit error-tracker stack
+  (`virit-error-tracker`, 16 components, 5 tables, 7 flows), seeded from
+  `findings.json`: severity counts, filterable findings, detail with
+  occurrences, search, program links, SQL download. The live stack holds
+  139 occurrence rows: the 132 source occurrences plus 7 dogfooding
+  occurrences recorded while building the tracker itself (Flagsmith 503
+  after 75,359ms, Feb 30 valid, no auto-index, schema discovery, cold
+  latency, no flow arithmetic, caller-maintained audit).
+- Full narrative report: `virit-master-report-for-tony-dec24.md`
+  (agent-readable; severities, exact errors, recurrence counts, open
+  questions). Each program repo also carries its own `findings.md`.
+
+## Import the SQL
+
+```bash
+psql -d <your_database> -f virit-findings.sql
+```
+
+Creates four tables — `programs`, `findings`, `occurrences`, `rechecks` —
+and loads 12 programs, 30 findings, and their occurrence rows. Re-running
+drops and recreates those four tables, so it is safe to re-import a newer
+snapshot. `rechecks` ships empty: log fix verifications there
+(`fixed` / `still_broken` / `regressed` / `unproven`, with date and latency).
+
+Useful queries:
+
+```sql
+SELECT severity, count(*) FROM findings GROUP BY severity ORDER BY severity;
+
+-- Most-repeated errors first
+SELECT f.id, f.severity, f.area, count(o.program_number) AS programs_hit
+FROM findings f LEFT JOIN occurrences o ON o.finding_id = f.id
+GROUP BY f.id, f.severity, f.area
+ORDER BY programs_hit DESC, f.id;
+
+SELECT * FROM findings WHERE status = 'open' AND severity IN ('S0', 'S1');
+```
+
+## Reading the data
+
+- Severity: S0 blocker, S1 major, S2 minor, S3 cosmetic. Deduplicated
+  findings carry the highest severity assigned in any source report;
+  `source_defect_ids` traces each one back to its program report.
+- All 30 findings are open. Two are explicitly **unproven**, not confirmed
+  failures: VIR-M-011 (component-store isolation) and VIR-M-016 (ntfy
+  delivery proof). VIR-M-030 is a design observation.
+- Fixed since earlier rounds, for credit: OCR works as of Dec 24, 2026
+  (read "INVOICE 6400 LOSS 2027-03-09" exactly, 647–812ms, three times)
+  after being broken Dec 17; PDF output, Usage chart, and checkbox
+  persistence fixed since Dec 6; limits raised Dec 21 (100 stacks,
+  120 assistant messages/day).
+- Occurrence rows with `program_number` NULL are stress-test or context
+  observations (e.g. catalog counts, plan-card limits) rather than a
+  specific program.

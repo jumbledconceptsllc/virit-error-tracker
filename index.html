@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViRit Error Tracker — the platform recording its own errors</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#111827;color:#e5e7eb}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px}.sub{color:#9ca3af}.card{background:#1f2937;border:1px solid #374151;border-radius:12px;padding:16px;margin:14px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px;margin:4px 4px 4px 0}
+button.alt{background:#374151}input{background:#030712;color:#e5e7eb;border:1px solid #4b5563;border-radius:8px;padding:8px;width:min(420px,90%)}
+.counts{display:flex;gap:10px;flex-wrap:wrap}.count{flex:1;min-width:110px;text-align:center;background:#030712;border-radius:12px;padding:14px}
+.count b{font-size:30px;display:block}.s0{color:#f87171}.s1{color:#fb923c}.s2{color:#facc15}.s3{color:#93c5fd}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #374151;padding:8px;text-align:left;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover{background:#273449}pre{background:#030712;border-radius:8px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.err{color:#fca5a5}.ok{color:#86efac}a{color:#93c5fd}.tag{border:1px solid #4b5563;border-radius:999px;padding:1px 8px;font-size:12px}
+</style></head><body><main>
+<h1>ViRit Error Tracker</h1>
+<p class="sub">ViRit recording its own errors: 30 deduplicated findings from the Dec 17, 2026 stress test
+(all 78 components) plus 12 cohesive programs built Dec 17–24, 2026, with every repeated occurrence
+tracked per program. This board is live on a ViRit stack (16 components, 5 tables, 7 flows) seeded from
+the repo source data. Fake test data only. Prepared Dec 24, 2026 — not yet shared with Tony.</p>
+
+<div class="card"><div class="counts" id="counts"><div class="count">loading live board…</div></div>
+<p class="sub" id="boardMeta"></p>
+<button id="reload">Reload board</button><button class="alt" id="exportBtn">Export summary (PDF + QR flow)</button>
+<pre id="exportOut" style="display:none"></pre></div>
+
+<div class="card"><strong>Search findings</strong> (ViRit search-engine, manual index)<br>
+<input id="q" placeholder="e.g. cold starts, Feb 30, rollback"> <button id="searchBtn">Search</button>
+<pre id="searchOut" style="display:none"></pre></div>
+
+<div class="card"><strong>Findings</strong> <span class="sub">(click a row for detail + occurrences)</span><br>
+<button class="alt" data-sev="">All</button><button class="alt" data-sev="S0">S0</button>
+<button class="alt" data-sev="S1">S1</button><button class="alt" data-sev="S2">S2</button>
+<button class="alt" data-sev="S3">S3</button>
+<input id="filter" placeholder="filter text…">
+<div style="overflow:auto"><table><thead><tr><th>Code</th><th>Sev</th><th>Area</th><th>Status</th><th>Programs hit</th><th>Recurrence</th></tr></thead>
+<tbody id="rows"></tbody></table></div></div>
+
+<div class="card" id="detailCard" style="display:none"><strong id="detailTitle"></strong><pre id="detail"></pre></div>
+
+<div class="card"><strong>The 12 programs</strong><div id="programs"></div></div>
+
+<p class="sub">Source of truth in the repo:
+<a href="https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/findings.json">findings.json</a> ·
+<a href="https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/virit-findings.sql">virit-findings.sql</a> (Postgres-compatible, import anywhere) ·
+<a href="https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/findings.md">tracker findings report</a>.
+Full narrative: master report <em>virit-master-report-for-tony-dec24.md</em> (agent-readable; severities,
+exact errors, recurrence counts, open questions) — held until Joel approves the exact text and sends it himself.
+Fixed for credit: OCR works as of Dec 24, 2026 after being broken Dec 17.</p>
+</main><script>
+const STACK="stk_tdvh0ox5dfip", KEY="vk_client_L_ssD9nYQe8NJhiJq1It4JnqfjoaOowk";
+let FINDINGS=[],PROGRAMS=[],sevFilter="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function flow(name,input){
+ const t0=performance.now();
+ const r=await fetch("https://virit.wesolvdit.com/api/x/stack.runFlow",{method:"POST",
+  headers:{"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},
+  body:JSON.stringify({stackId:STACK,flow:name,input})});
+ const body=await r.json(),ms=Math.round(performance.now()-t0);
+ if(!r.ok)throw new Error(name+" HTTP "+r.status+" "+JSON.stringify(body.error||body));
+ return {res:body.result.result,ms};
+}
+function renderRows(){
+ const q=document.getElementById("filter").value.toLowerCase();
+ const rows=FINDINGS.filter(f=>(!sevFilter||f.severity===sevFilter)&&
+   (!q||JSON.stringify(f).toLowerCase().includes(q)));
+ document.getElementById("rows").innerHTML=rows.map(f=>
+  `<tr class="row" data-code="${esc(f.code)}"><td>${esc(f.code)}</td>
+   <td class="${f.severity.toLowerCase()}"><b>${esc(f.severity)}</b></td><td>${esc(f.area)}</td>
+   <td><span class="tag">${esc(f.status)}</span></td>
+   <td>${f.program_count<0?"—":esc(f.program_count)}</td><td>${esc(f.recurrence)}</td></tr>`).join("")
+  ||'<tr><td colspan="6">no findings match</td></tr>';
+ document.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>detail(tr.dataset.code));
+}
+async function load(){
+ const c=document.getElementById("counts");c.innerHTML='<div class="count">loading live board…</div>';
+ try{
+  const {res,ms}=await flow("etBoard",{label:"ViRit error tracker",occurrenceCount:139});
+  FINDINGS=[...res.s0,...res.s1,...res.s2,...res.s3].sort((a,b)=>a.code.localeCompare(b.code));
+  PROGRAMS=res.programs.sort((a,b)=>a.number-b.number);
+  const n=s=>FINDINGS.filter(f=>f.severity===s).length;
+  c.innerHTML=[["S0",n("S0")],["S1",n("S1")],["S2",n("S2")],["S3",n("S3")],["Total",FINDINGS.length],
+   ["Occurrences",res.occurrenceCount],["Programs",PROGRAMS.length]]
+   .map(([k,v])=>`<div class="count"><b class="${k.toLowerCase()}">${v}</b>${k}</div>`).join("");
+  document.getElementById("boardMeta").textContent=
+   `etBoard live in ${ms} ms · ${res.summary} · severity counts counted from returned rows (ViRit flows have no arithmetic — that is finding VIR-M-012)`;
+  document.getElementById("programs").innerHTML=PROGRAMS.map(p=>
+   `<p><b>${p.number}. ${esc(p.name)}</b> (${p.components} components · ${p.tables_count} tables · ${p.flows_count} flows)<br>
+    ${esc(p.headline)}<br><a href="${esc(p.demo_url)}">live demo</a> · <a href="${esc(p.repo_url)}">repo + findings</a></p>`).join("");
+  renderRows();
+ }catch(e){c.innerHTML=`<div class="count err">${esc(e.message)}</div>`;}
+}
+async function detail(code){
+ const card=document.getElementById("detailCard");card.style.display="block";
+ document.getElementById("detailTitle").textContent=code;
+ const pre=document.getElementById("detail");pre.textContent="loading…";
+ try{const {res,ms}=await flow("etFindingDetail",{code});
+  pre.textContent=`etFindingDetail · ${ms} ms\n`+JSON.stringify(res,null,1).slice(0,6000);
+ }catch(e){pre.textContent=e.message;}
+ card.scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll("[data-sev]").forEach(b=>b.onclick=()=>{sevFilter=b.dataset.sev;renderRows();});
+document.getElementById("filter").oninput=renderRows;
+document.getElementById("reload").onclick=load;
+document.getElementById("searchBtn").onclick=async()=>{
+ const pre=document.getElementById("searchOut");pre.style.display="block";pre.textContent="searching…";
+ try{const {res,ms}=await flow("etSearch",{query:document.getElementById("q").value||"cold starts"});
+  const hits=(res.found&&res.found.hits)||[];
+  pre.textContent=`etSearch · ${ms} ms · ${hits.length} hit(s)\n`+
+   hits.map(h=>h.document.title).join("\n");
+ }catch(e){pre.textContent=e.message;}
+};
+document.getElementById("exportBtn").onclick=async()=>{
+ const pre=document.getElementById("exportOut");pre.style.display="block";pre.textContent="exporting…";
+ const n=s=>FINDINGS.filter(f=>f.severity===s).length;
+ try{const {res,ms}=await flow("etExportSummary",{s0:n("S0"),s1:n("S1"),s2:n("S2"),s3:n("S3"),
+   total:FINDINGS.length,openCount:FINDINGS.filter(f=>f.status.startsWith("open")).length,
+   occurrenceCount:139,programCount:PROGRAMS.length,generatedOn:"2026-12-24"});
+  pre.textContent=`etExportSummary · ${ms} ms · PDF ${res.pdfPages} page(s)\n${res.summary}`;
+ }catch(e){pre.textContent=e.message;}
+};
+load();
+</script></body></html>
