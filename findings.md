@@ -1,4 +1,4 @@
-# ViRit Error Tracker — live stack report — Dec 24, 2026
+# ViRit Error Tracker — live stack report — Dec 24, 2026 (refreshed Dec 25, 2026: 211 occurrences)
 
 Stack `virit-error-tracker` `stk_tdvh0ox5dfip`, connector
 `custom.virit-tracker`. Joel approved: repo + SQL as source of truth,
@@ -135,3 +135,17 @@ findings.md from this report → public repo `virit-error-tracker`
 virit-findings.sql) + Pages + live verify. Then draft text to Tony
 with repo + live board links; Joel approves exact wording and sends
 himself. Nothing sent.
+
+## Refresh Dec 25, 2026 — 211 occurrences
+
+Static dataset (findings.json / virit-findings.sql / index.html / README)
+refreshed to live tracker counts: 30 findings (S0:1 S1:10 S2:13 S3:6),
+20 program/widget/tool/probe sets, **211 occurrences** pulled live from
+`et_occurrences` (139 through Dec 24 incl. 7 tracker dogfooding + 72
+Dec 25: booking/quote/status/review/payment/search widgets ×10 each,
+OCR tool ×10, red-team OCC-RT-001 + OCC-RT2-001). Phase 2 built 7 of 24;
+22 stacks used, 78 remain. SQL revalidated in SQLite stand-in (20/30/211/
+21 categories/24 planned-stacks, allocation sums 78, idempotent re-run).
+Tracker still NOT shared with Tony; beacon message planted in ViRit stacks
+Dec 25, 2026, no genuine reply from Tony's agent yet (REPLY-001 was the
+in-stack Assistant impersonating it).

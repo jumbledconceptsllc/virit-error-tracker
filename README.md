@@ -1,20 +1,21 @@
 # ViRit Error Tracker — source data
 
 Compiled, deduplicated error list from ViRit testing: the Dec 17, 2026 stress
-test (12 mega-stacks, all 78 components) plus 12 cohesive programs built
-Dec 17–24, 2026 across opposite ends of the buyer spectrum (field service,
-IT governance, cold-chain, marketplace, clinic, municipal permits,
-manufacturing recall, education credentials, property operations, conference,
-media localization, insurance claims). Fake test data only; no real charges,
+test (12 mega-stacks, all 78 components) 12 cohesive programs built
+Dec 17–24, 2026 across opposite ends of the buyer spectrum, plus Phase 2
+widgets (booking, quote, status, review, payment, search), OCR tool, and
+own-tenant red-team probes Dec 25, 2026 — 211 occurrences total. Fake test data only; no real charges,
 no email/SMS/push to real recipients, no external service credentials.
 
-**Status: prepared Dec 24, 2026. NOT yet shared with Tony. Nothing has been sent.**
-Joel approves the exact wording and sends it himself.
+**Status: refreshed Dec 25, 2026. Tracker NOT yet shared with Tony.** A beacon
+message was planted in ViRit stacks Dec 25 asking Tony's agent to open a
+pipeline; no genuine reply yet (one reply was the in-stack Assistant
+impersonating it). Joel approves the exact wording and sends it himself.
 
 ## How to read this (30 seconds)
 
-This is a scoreboard of every problem found testing ViRit. Twelve different
-programs were built and run end to end; everything that broke was merged
+This is a scoreboard of every problem found testing ViRit. Twelve programs, six widgets, an OCR tool,
+and red-team probes were built and run end to end; everything that broke was merged
 into **30 findings**. Severity: **S0** = work lost, fix first; **S1** =
 serious, a real customer gets stuck or data leaks; **S2** = important,
 workarounds exist but every builder pays; **S3** = polish. **Occurrences**
@@ -23,30 +24,26 @@ means platform-wide, not a one-off. Status *open* = still broken at last
 test; *open-unproven* = not proven either way, not claimed broken. The
 people and money inside the test programs are fake; the errors are real.
 The live board runs on a ViRit stack itself — the platform recording its
-own errors. **Not yet shared with Tony.**
+own errors. **Tracker not yet shared with Tony; beacon planted Dec 25,
+no genuine reply yet.**
 
 ## Contents
 
 - `findings.json` — source of truth: 30 deduplicated findings
-  (**S0: 1, S1: 10, S2: 13, S3: 6**), the 12 programs, per-program
-  occurrence rows showing which errors repeated where, and the approved
-  category map (shape × domain × buyer; 13 built stacks, 87 of 100
-  remaining allocated, 24 named Phase 2 planned stacks).
+  (**S0: 1, S1: 10, S2: 13, S3: 6**), 20 program/widget/tool/probe sets,
+  211 occurrence rows pulled live from the tracker Dec 25, 2026, and the
+  category map (shape × domain × buyer; 22 stacks used, 78 of 100
+  remaining allocated, Phase 2 built 7 of 24).
 - `virit-findings.sql` — the same data as a Postgres-compatible database
   Tony can create anywhere.
 - `index.html` — live board frontend for the ViRit error-tracker stack
   (`virit-error-tracker`, 16 components, 7 tables, 7 flows), seeded from
   `findings.json`: severity counts, filterable findings, detail with
   occurrences, search, program links, SQL download. The live stack holds
-  139 occurrence rows: the 132 source occurrences plus 7 dogfooding
-  occurrences recorded while building the tracker itself (Flagsmith 503
-  after 75,359ms, Feb 30 valid, no auto-index, schema discovery, cold
-  latency, no flow arithmetic, caller-maintained audit). The board also
+  211 occurrence rows: 132 source + 7 tracker dogfooding (Dec 24) + 72
+  Dec 25 (6 widgets ×10, OCR tool ×10, red-team ×2). The board also
   shows the coverage matrix (shape × domain, built vs Phase 2 planned)
-  and allocation bars for the remaining 87 stacks; that section is static
-  from the approved map, with the same rows seeded in the tracker's
-  `et_categories` (13 built) and `et_planned` (8 allocation + 24 planned)
-  tables.
+  and allocation bars for the remaining 78 stacks.
 - Full narrative report: `virit-master-report-for-tony-dec24.md`
   (agent-readable; severities, exact errors, recurrence counts, open
   questions). Each program repo also carries its own `findings.md`.
@@ -58,9 +55,9 @@ psql -d <your_database> -f virit-findings.sql
 ```
 
 Creates seven tables — `programs`, `findings`, `occurrences`, `rechecks`,
-`categories`, `allocation`, `planned_stacks` — and loads 12 programs,
-30 findings, their occurrence rows, 13 built-stack category rows, the
-87-stack allocation, and 24 named Phase 2 planned stacks. Re-running
+`categories`, `allocation`, `planned_stacks` — and loads 20 programs,
+30 findings, 211 occurrence rows, 21 built category rows, the
+78-stack remaining allocation, and 24 Phase 2 stacks (7 built, 17 planned). Re-running
 drops and recreates those seven tables, so it is safe to re-import a newer
 snapshot. `rechecks` ships empty: log fix verifications there
 (`fixed` / `still_broken` / `regressed` / `unproven`, with date and latency).
@@ -78,7 +75,7 @@ ORDER BY programs_hit DESC, f.id;
 
 SELECT * FROM findings WHERE status = 'open' AND severity IN ('S0', 'S1');
 
--- Coverage: built stacks by shape/domain; allocation totals 87
+-- Coverage: built stacks by shape/domain; allocation totals 78 remaining
 SELECT shape, domain, count(*) FROM categories GROUP BY shape, domain;
 SELECT shape, planned_count FROM allocation ORDER BY planned_count DESC;
 SELECT group_name, count(*) FROM planned_stacks GROUP BY group_name;
@@ -97,6 +94,7 @@ SELECT group_name, count(*) FROM planned_stacks GROUP BY group_name;
   after being broken Dec 17; PDF output, Usage chart, and checkbox
   persistence fixed since Dec 6; limits raised Dec 21 (100 stacks,
   120 assistant messages/day).
-- Occurrence rows with `program_number` NULL are stress-test or context
-  observations (e.g. catalog counts, plan-card limits) rather than a
-  specific program.
+- Occurrence rows with `program_number` NULL are stress-test, tracker, or
+  context observations (`program_code` says which) rather than a specific
+  program. Program numbering: 1–12 programs, 14–19 widgets, 20 OCR tool,
+  21 red-team probes (13 is the tracker stack itself).

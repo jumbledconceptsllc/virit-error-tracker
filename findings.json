@@ -1,25 +1,26 @@
 {
  "meta": {
   "title": "ViRit error tracker — source data",
-  "generated": "2026-12-24",
-  "source_report": "virit-master-report-for-tony-dec24.md (prepared Dec 24, 2026; NOT yet shared with Tony; nothing has been sent)",
+  "generated": "2026-12-25",
+  "source_report": "virit-master-report-for-tony-dec24.md + Phase 2 widget/tool reports + own-tenant red-team Dec 25; tracker itself NOT yet shared with Tony. Beacon message planted in ViRit stacks Dec 25, 2026; no genuine reply from Tony agent yet (REPLY-001 was in-stack Assistant impersonation).",
   "product": "virit.wesolvdit.com",
   "environment": "Joel's owner account, workspace Big Perro's workspace, Studio plan $79/mo test mode, renews Jan 6, 2027, no real card charged",
   "data_note": "Fake test data only. No real charges. No email/SMS/push to real recipients. No external service credentials entered.",
   "counts": {
    "findings": 30,
-   "programs": 12,
-   "occurrences": 132,
+   "programs": 20,
+   "occurrences": 211,
    "severity": {
     "S0": 1,
     "S1": 10,
     "S2": 13,
     "S3": 6
    },
-   "built_stacks": 13,
+   "built_stacks": 22,
    "stack_allowance": 100,
-   "remaining_stacks": 87,
-   "planned_phase2": 24
+   "remaining_stacks": 78,
+   "planned_phase2": 24,
+   "phase2_built": 7
   },
   "fixed_positives": [
    "OCR FIXED Dec 24, 2026 (was VIR-019 S1 Dec 17): read \"INVOICE 6400 LOSS 2027-03-09\" exactly, 647-812ms, three times; remaining OCR API thinness is VIR-M-027 (open).",
@@ -27,11 +28,11 @@
    "Limits raised Dec 21, 2026: stacks 100, assistant 120 free messages/day (card mismatch remains VIR-M-018)."
   ],
   "notes": [
-   "All 30 findings are open per the master report; VIR-M-011 and VIR-M-016 are unproven (not confirmed failures), VIR-M-030 is a design observation.",
-   "title duplicates area: the report has no separate title field, so no summary was invented.",
-   "program_count counts programs with an occurrence row; null where the finding is stress-test/context only.",
-   "Program 12 demo verified live Dec 24, 2026 (first step 200 in 1,843ms) per the report human summary.",
-   "Category map approved Dec 24, 2026: shape x domain x buyer; 13 built (all web apps), 87 remaining allocated widgets12 tools12 web-apps12 phone8 automations10 portals8 integrations8 reserve17; Phase 2 = 24 named planned stacks, then recheck Tony fixes before Phase 3."
+   "All 30 findings open; VIR-M-011/016 open-unproven (red-team Dec 25 evidenced in-workspace isolation for tables/keys/search/cache/inventory/flags/files/GraphQL; cross-account still unproven), VIR-M-030 design observation.",
+   "Occurrences pulled live from et_occurrences Dec 25, 2026: 211 rows (139 through Dec 24 incl. 7 tracker dogfooding + 72 Dec 25: 6 widgets x10, OCR x10, red-team x2).",
+   "Program numbering: 1-12 cohesive programs, 13 = tracker stack itself (occurrences program_number 0/TRACKER), 14-19 widgets, 20 OCR tool, 21 red-team probes; program_number null = stress/context.",
+   "Category map approved Dec 24; Dec 25 built widgets 6/6 + OCR tool (Phase 2 7 of 24); 22 stacks used, 78 remain.",
+   "Beacon planted Dec 25, 2026 for Tony agent; no genuine reply yet; tracker not shared with Tony."
   ]
  },
  "programs": [
@@ -154,6 +155,86 @@
    "demo_url": "https://jumbledconceptsllc.github.io/virit-prog12-insurance-claims/",
    "repo_url": "https://github.com/jumbledconceptsllc/virit-prog12-insurance-claims",
    "headline": "OCR fixed, duplicate FNOL 409, adjuster over-authority 403, supervisor path pays, approvals 745,000¢ = payments 745,000¢"
+  },
+  {
+   "number": 14,
+   "name": "Booking widget",
+   "components": 15,
+   "tables": 8,
+   "flows": 9,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-booking/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-booking",
+   "headline": "Capacity-1 slot, $80 = $25 deposit + $55 balance, double-book 409, parallel race serialized, ledger reconciles"
+  },
+  {
+   "number": 15,
+   "name": "Quote calculator widget",
+   "components": 16,
+   "tables": 7,
+   "flows": 7,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-quote/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-quote",
+   "headline": "Totals computed in-flow by money chain; caller-sent total rejected 400; $455.40 agrees row/lines/text/PDF"
+  },
+  {
+   "number": 16,
+   "name": "Status lookup widget",
+   "components": 14,
+   "tables": 5,
+   "flows": 7,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-status/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-status",
+   "headline": "Code+last4 lookup; wrong vs nonexistent byte-identical 404; enumeration logged, never throttled"
+  },
+  {
+   "number": 17,
+   "name": "Review badge widget",
+   "components": 14,
+   "tables": 5,
+   "flows": 7,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-review/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-review",
+   "headline": "Invite→token→moderation→badge 4 stars from 3 approved; pending/rejected never public; script stripped"
+  },
+  {
+   "number": 18,
+   "name": "Payment button widget",
+   "components": 16,
+   "tables": 5,
+   "flows": 8,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-payment/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-payment",
+   "headline": "Stripe unconfigured stops honestly (component_not_set_up, nothing faked paid); manual cash+check $250, receipt PDF agrees"
+  },
+  {
+   "number": 19,
+   "name": "Search box widget",
+   "components": 12,
+   "tables": 3,
+   "flows": 7,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-widget-search/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-widget-search",
+   "headline": "Typo/prefix/phrase/ranking/highlights work warm 359-784ms; no synonyms/suggest/facets/pagination"
+  },
+  {
+   "number": 20,
+   "name": "OCR extractor tool",
+   "components": 12,
+   "tables": 4,
+   "flows": 8,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-tool-ocr/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-tool-ocr",
+   "headline": "Image/PDF/Tika extraction exact; blank/rotated still done with no confidence signal; Spanish accents stripped"
+  },
+  {
+   "number": 21,
+   "name": "Own-tenant red-team probes",
+   "components": 0,
+   "tables": 0,
+   "flows": 0,
+   "demo_url": "",
+   "repo_url": "",
+   "headline": "Client/build key scope + cross-stack canary + GraphQL + stateful stores PASS; sensitive-column flow-state leak FAIL; no rate limiting"
   }
  ],
  "findings": [
@@ -166,7 +247,7 @@
    "expected": "results or partial results with per-operation status",
    "actual": "ran over 2 minutes, returned a 524 timeout page, every partial result lost",
    "evidence": "\"524\" after \">2 minutes\"; all partial results lost",
-   "recurrence": "stress test only; same half-state family as VIR-M-003",
+   "recurrence": "stress test only; same half-state family as VIR-M-003 | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "cold stack, batch several first-use component mutations in one GraphQL request",
    "source_defect_ids": [
     "VIR-002"
@@ -175,7 +256,11 @@
    "suggested_fix": "per-operation deadlines, partial-result responses, async job handle for long batches",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "stress test, Dec 17, 2026"
+   ]
   },
   {
    "id": "VIR-M-002",
@@ -186,7 +271,7 @@
    "expected": "first response inside a normal request budget, or a fast honest 503",
    "actual": "Flagsmith first call failed 503 component_unavailable after ~75s in program after program; warm retry sometimes still slow (34,625ms program 11; 43,505ms program 3); flag must pre-exist, warm answer is then 404 \"Given feature not found\". InvenTree 503 after 75,503ms and again 75,401ms, first success 56,237ms (program 4); Medusa setupStore 46,349ms; Traccar registerDevice 21,352ms vs 541ms warm. Stress test Flagsmith createFlag took 114,673ms; UI warns first run \"can take up to 4 minutes\"; InvenTree message says \"given up to 15 minutes\". Error body itself is good: retryable, retryAfterSeconds 20, \"Nothing was done\"",
    "evidence": "75,405ms / 75,464ms / 75,512ms (prog 1); 75.4s + 75.5s twice (prog 2); 75,346ms (prog 3); 75,503ms + 75,401ms (prog 4); 75,323ms (prog 6); 75,393ms (prog 7); 75,478ms (prog 8); 75,433ms (prog 9); 75,472ms (prog 10); 75,375ms (prog 11); 75,526ms (prog 12)",
-   "recurrence": "11 of 12 programs (all except program 5, whose FHIR/HL7/calendar first calls were 1,293–1,851ms in-process class)",
+   "recurrence": "11 of 12 programs (all except program 5, whose FHIR/HL7/calendar first calls were 1,293–1,851ms in-process class) | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21]",
    "repro": "fresh/idle stack, first Flagsmith or InvenTree call",
    "source_defect_ids": [
     "VIR-001",
@@ -216,9 +301,21 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
    ],
-   "program_count": 11
+   "program_count": 19,
+   "occurrence_count": 20,
+   "contexts": [
+    "tracker stack Dec 24: Flagsmith getFlag 503 component_unavailable after 75,359ms (12th stack reproduced)"
+   ]
   },
   {
    "id": "VIR-M-003",
@@ -229,7 +326,7 @@
    "expected": "flow is atomic, or failure reports exactly what persisted (partlyDone)",
    "actual": "conference cancel returned 400 (cache.delete key \"\" fails pattern) AFTER refund row, cancellation, and both count updates persisted — caller saw failure, seat was freed, retry got 409 \"only seated registration can cancel\", no partlyDone signal. Media withdraw returned 400 \"sitemaps.buildSitemap /pages must NOT have fewer than 1 items\" AFTER search-doc removal and cache delete persisted — version/publication stayed published/live, fetch returned 200 with cache {}. Both fixed by conditional-step workarounds and retested clean (cancel 524/584ms; withdraw 592ms)",
    "evidence": "as above, programs 10 and 11, Dec 24",
-   "recurrence": "2 programs, independently, same week; family includes VIR-M-001",
+   "recurrence": "2 programs, independently, same week; family includes VIR-M-001 | Live tracker Dec 25, 2026: 9 occurrence(s) across programs/widgets/tools [10, 11, 14, 15, 16, 17, 18, 19, 20]",
    "repro": "flow whose later step can fail validation after earlier db writes",
    "source_defect_ids": [
     "VIR-CE-002",
@@ -240,9 +337,18 @@
    "status": "open",
    "programs": [
     10,
-    11
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
    ],
-   "program_count": 2
+   "program_count": 9,
+   "occurrence_count": 9,
+   "contexts": []
   },
   {
    "id": "VIR-M-004",
@@ -253,7 +359,7 @@
    "expected": "output shaping is a privacy boundary; sensitive columns withheld everywhere",
    "actual": "program 2 run state exposed `password_hash` in clear via db.select step result while table reads withhold it. Program 12 public-status output is code + status only and the private token never appears, but the run record includes state.steps.claim in full: claimant_code, claimed/reserve/approved/paid cents, fingerprint, policy code — anyone holding the public frontend client key receives the money trail the output tried to withhold",
    "evidence": "VIR-IT-001 (S1, Dec 17); VIR-IC-002 (S2, Dec 24), same class",
-   "recurrence": "programs 2 and 12, opposite ends of the spectrum",
+   "recurrence": "programs 2 and 12, opposite ends of the spectrum | Live tracker Dec 25, 2026: 10 occurrence(s) across programs/widgets/tools [2, 12, 14, 15, 16, 17, 18, 19, 20, 21]",
    "repro": "run any flow whose steps select sensitive rows; inspect run record state",
    "source_defect_ids": [
     "VIR-IT-001",
@@ -264,9 +370,19 @@
    "status": "open",
    "programs": [
     2,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
    ],
-   "program_count": 2
+   "program_count": 10,
+   "occurrence_count": 10,
+   "contexts": []
   },
   {
    "id": "VIR-M-005",
@@ -277,7 +393,7 @@
    "expected": "amount stored, or flow fails loudly",
    "actual": "amount stored NULL both times, flow reported success; direct insert stored correctly. Root cause later found: insert binds a field the input does not carry, and nothing validates the binding",
    "evidence": "\"fs_payments.amount is NULL for both flow-recorded payments\"",
-   "recurrence": "program 1; same silent-null family as VIR-M-006",
+   "recurrence": "program 1; same silent-null family as VIR-M-006 | Live tracker Dec 25, 2026: 1 occurrence(s) across programs/widgets/tools [1]",
    "repro": "flow db.insert binding a nonexistent/mistyped input field, run, read row",
    "source_defect_ids": [
     "VIR-FS-002"
@@ -288,7 +404,9 @@
    "programs": [
     1
    ],
-   "program_count": 1
+   "program_count": 1,
+   "occurrence_count": 1,
+   "contexts": []
   },
   {
    "id": "VIR-M-006",
@@ -299,7 +417,7 @@
    "expected": "save rejects invalid step shape with a clear error",
    "actual": "saved and ran, inserted null title/slug, success reported. Save does not validate step inputs generally; errors surface only at run; editing a step retains stale unknown properties causing run failures until JSON hand-edited (recurred twice)",
    "evidence": "\"saveFlow accepted db.insert step with wrong input instead of row silently, inserted null title/slug\"",
-   "recurrence": "stress test + program 1 build, Dec 17",
+   "recurrence": "stress test + program 1 build, Dec 17 | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [1]",
    "repro": "save a flow with a misspelled step field, run it, read the row",
    "source_defect_ids": [
     "VIR-004"
@@ -310,7 +428,11 @@
    "programs": [
     1
    ],
-   "program_count": 1
+   "program_count": 1,
+   "occurrence_count": 2,
+   "contexts": [
+    "stress test + program 1 build, Dec 17, 2026"
+   ]
   },
   {
    "id": "VIR-M-007",
@@ -321,7 +443,7 @@
    "expected": "Feb 30 rejected everywhere",
    "actual": "valid:true in every recheck; stored verbatim (cold-chain event_time, marketplace order_date); Field Service .ics DTSTART silently rolled to 20270302. Contrast program 5: fhir-resources.validate refuses the same dob, 400 \"birthDate Input should be a valid date or datetime, day value is outside expected range\" — components disagree, flows must route date truth through FHIR or equivalent. Calendar typed date partially fixed since Dec 6: array [Y,M,D,H,M] works, text/ISO still cannot feed createEvent without manual mapping. DST-nonexistent time also silently accepted: date-parser \"March 14, 2027 2:30 AM\" America/Los_Angeles returned {\"date\":\"2027-03-14T02:30:00\"} with no warning (VIR-CL-002)",
    "evidence": "valid:true at 324–612ms across programs 3–12; \"DTSTART silently rolled to 20270302\"",
-   "recurrence": "every program that rechecked it, Dec 17–24, still present Dec 24",
+   "recurrence": "every program that rechecked it, Dec 17–24, still present Dec 24 | Live tracker Dec 25, 2026: 19 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20]",
    "repro": "schedule/order/file anything for 2027-02-30",
    "source_defect_ids": [
     "VIR-FS-003",
@@ -352,9 +474,19 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20
    ],
-   "program_count": 12
+   "program_count": 18,
+   "occurrence_count": 19,
+   "contexts": [
+    "tracker stack Dec 24: dates.isValidDate 2027-02-30 valid:true again"
+   ]
   },
   {
    "id": "VIR-M-008",
@@ -365,7 +497,7 @@
    "expected": "new data findable, or indexing requirement documented with working example",
    "actual": "found 0 every time; only flow-indexed documents are discoverable. Dec 6 finding, still broken Dec 24. Stress test: listIndexes returned [] after insert; manual indexing schema poorly documented. Related: index goes stale after revocation (VIR-IT-005); same-id re-index did not replace body in program 6 (stale v1 after revise) though same-id re-index did replace in program 10; empty index search errors 424 \"Could not find a field named `title` in the schema\" instead of 0 hits (program 11)",
    "evidence": "\"listIndexes=[]\" after insert; direct-insert canaries found 0 in programs 1–12; flow-indexed records found in 328–658ms",
-   "recurrence": "12 of 12 programs",
+   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20]",
    "repro": "insert row with unique term outside a flow, search for it",
    "source_defect_ids": [
     "VIR-010",
@@ -397,9 +529,20 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
    ],
-   "program_count": 12
+   "program_count": 19,
+   "occurrence_count": 20,
+   "contexts": [
+    "tracker stack Dec 24: scratch finding inserted via data.insert absent from etSearch (no auto-index), hits []"
+   ]
   },
   {
    "id": "VIR-M-009",
@@ -410,7 +553,7 @@
    "expected": "requested component installed, or substitution proposed and confirmed",
    "actual": "Typesense became MiniSearch, then \"search-engine\"; Typesense proper never verifiably present. Cron jobs became a schedule calculator. Bundle build added 14 bundles but no tables; a date column silently became timestamp. Assistant guesses wrong IDs (documents-kit, media-kit, fuzzy-search, calendar, vin do not exist), drops tables, runs out of steps mid-build, context carries across stacks, once contradicted its own change list",
    "evidence": "substitutions and ID guesses as listed, Dec 17; not retested in programs 2–12 (built via agent API, zero substitutions)",
-   "recurrence": "stress test; unproven since",
+   "recurrence": "stress test; unproven since | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [20]",
    "repro": "ask Assistant to build a stack with Typesense and cron jobs; diff requested vs installed",
    "source_defect_ids": [
     "VIR-008"
@@ -418,8 +561,14 @@
    "buyer_impact": "the pitch is AI building the backend; silent substitution breaks trust in exactly that claim",
    "suggested_fix": "requested-vs-installed diff before applying; confirm before any substitution; exact-name component identity",
    "status": "open",
-   "programs": [],
-   "program_count": null
+   "programs": [
+    20
+   ],
+   "program_count": 1,
+   "occurrence_count": 2,
+   "contexts": [
+    "stress test (Assistant), Dec 17, 2026; not retested in programs 2-12"
+   ]
   },
   {
    "id": "VIR-M-010",
@@ -430,7 +579,7 @@
    "expected": "export is a complete backup/migration artifact, or incompleteness explicit per component before download",
    "actual": "exports omit own-store data for Game Backend (Nakama), Cache & Counters (Valkey), Push Notifications (ntfy), Inventory & Stock (InvenTree), Commerce (Medusa), and Product Analytics, each stating the component \"keeps data in a store of its own and offers no way to copy it out; read it with its own operations.\" Every saved export except stress-08 has complete:false. Also excluded: Traccar positions/routes/geofences, file mtimes, CouchDB revision history, search schema/synonyms/curation, Flagsmith per-person settings. Tables/rows/flows/components/setup are included; credentials never included; sensitive columns included decrypted, so the file is the data. Export/import fidelity itself verified on stress-08 (11,540 bytes, virit-stack-export/2, imported, flow ran 6 steps). Stress-03 export never landed despite repeated attempts. Docs do not document export/import",
    "evidence": "componentStoresNotCopied entries as listed; 11 exports saved/validated, stress-03 missing",
-   "recurrence": "stress test; programs 4 (Medusa/InvenTree/Nakama) and 7 (InvenTree) put real program truth in exactly those stores",
+   "recurrence": "stress test; programs 4 (Medusa/InvenTree/Nakama) and 7 (InvenTree) put real program truth in exactly those stores | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "add InvenTree or Medusa, create data, export, inspect the copy",
    "source_defect_ids": [
     "VIR-012"
@@ -439,7 +588,11 @@
    "suggested_fix": "per-component export completeness matrix in docs and export dialog; copy-out path for system-of-record stores",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "stress test export inspection, Dec 17, 2026; programs 4 and 7 put program truth in the omitted stores"
+   ]
   },
   {
    "id": "VIR-M-011",
@@ -450,7 +603,7 @@
    "expected": "proof component stores cannot leak across stacks/workspaces",
    "actual": "not proven for component stores. If Nakama/InvenTree/cache/search/ntfy are shared services separated only by namespace, topic, or key naming, cross-user access is possible in principle. No claim ViRit is vulnerable; the claim is unproven and must be tested",
    "evidence": "isolation proven for tables/keys/flags only",
-   "recurrence": "open since Dec 17; no canary test run yet",
+   "recurrence": "open since Dec 17; no canary test run yet | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "canary tests across two stacks/workspaces: tables, files, search, cache, documents, flags, queues/locks, ntfy topics, Nakama/InvenTree/Medusa tenancy",
    "source_defect_ids": [
     "VIR-013"
@@ -459,7 +612,11 @@
    "suggested_fix": "publish tenancy model per stateful component (per-stack instance vs shared plus namespace), encryption, deletion propagation, deletion receipt",
    "status": "open-unproven",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "open since Dec 17, 2026; no canary test run yet (unproven, not a confirmed vulnerability)"
+   ]
   },
   {
    "id": "VIR-M-012",
@@ -470,7 +627,7 @@
    "expected": "arithmetic in bindings; derived truth maintained by the flow",
    "actual": "none. Every total/count/balance is a caller-supplied input, only inequality-checked where guards exist. Sharpest case program 4: stock 5, checkout qty 1, final stock 0 not 4, because the patch is the constant {\"stock\": 0} and total_cents copies unit price — any qty/stock other than 1→0 silently writes wrong stock and totals. Program 12: $500 deductible stored and applied nowhere. Program 11: silent WAV transcribed \"[BLANK_AUDIO]\" yet carried word_count=1200 into two priced jobs. No string concatenation either (QR payload cannot compose code|parcel|fee, program 6); no now()/current-time binding (Dec 6, still missing; ingestion time only via row created_at, program 3)",
    "evidence": "as above; capacity/authority/overpay decisions themselves work in-flow ($lt/$gte/$gt), maintenance of the numbers does not",
-   "recurrence": "programs 1, 2, 4, 7, 8, 9, 10, 11, 12 explicitly; design constraint in all 12",
+   "recurrence": "programs 1, 2, 4, 7, 8, 9, 10, 11, 12 explicitly; design constraint in all 12 | Live tracker Dec 25, 2026: 15 occurrence(s) across programs/widgets/tools [1, 2, 4, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20]",
    "repro": "try to decrement a stock column inside a flow without caller math",
    "source_defect_ids": [
     "VIR-006",
@@ -496,9 +653,18 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    17,
+    18,
+    20
    ],
-   "program_count": 9
+   "program_count": 14,
+   "occurrence_count": 15,
+   "contexts": [
+    "tracker build Dec 24: board severity counts cannot compute in-flow; frontend counts select array lengths, occurrence total caller-computed"
+   ]
   },
   {
    "id": "VIR-M-013",
@@ -509,7 +675,7 @@
    "expected": "flows can compare dates and test interval overlap",
    "actual": "none expressible. Municipal review deadline caller-computed (dates has no add/diff, 404). Education `late` is a caller flag a student could lie about. Property overlap prevention is unit-status only: fully backdated 2026 lease signed in 778ms once re-listed, while a legitimate future lease cannot sign during occupancy. Conference registration for a 2020-01-01 event succeeded (578ms); session rescheduled into an occupied room+time succeeded (738ms). Media asset with rightsUntil 2020-01-01 published cleanly (612ms). Insurance claim with lossOn 2028-06-01 against policy expiring 2027-12-31 filed cleanly (630ms). Calendar .ics start is a constant [Y,M,D,H,M] array that cannot derive from a date string, so off-journey times produce a wrong invite silently",
    "evidence": "as above, programs 5, 6, 8, 9, 10, 11, 12",
-   "recurrence": "7 programs with distinct buyer consequences",
+   "recurrence": "7 programs with distinct buyer consequences | Live tracker Dec 25, 2026: 12 occurrence(s) across programs/widgets/tools [5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18]",
    "repro": "try to guard \"loss date within policy window\" inside a flow",
    "source_defect_ids": [
     "VIR-MP-004",
@@ -530,9 +696,16 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18
    ],
-   "program_count": 7
+   "program_count": 12,
+   "occurrence_count": 12,
+   "contexts": []
   },
   {
    "id": "VIR-M-014",
@@ -543,7 +716,7 @@
    "expected": "affected-customer set computed inside the flow",
    "actual": "batches select by raw_lot_code, but shipments cannot be filtered to those batches in-flow; scope returns ALL shipped shipments and the caller must intersect",
    "evidence": "VIR-MQ-002, program 7; scope flow itself ran 710ms and found both batches + both customers with caller intersection",
-   "recurrence": "program 7 explicitly; same expression gap family as VIR-M-012/013",
+   "recurrence": "program 7 explicitly; same expression gap family as VIR-M-012/013 | Live tracker Dec 25, 2026: 1 occurrence(s) across programs/widgets/tools [7]",
    "repro": "select child rows whose parent is in a prior step's result list",
    "source_defect_ids": [
     "VIR-MQ-002"
@@ -554,7 +727,9 @@
    "programs": [
     7
    ],
-   "program_count": 1
+   "program_count": 1,
+   "occurrence_count": 1,
+   "contexts": []
   },
   {
    "id": "VIR-M-015",
@@ -565,7 +740,7 @@
    "expected": "index reflects current truth; empty index returns 0 hits",
    "actual": "\"entitlement active\" doc remained after revocation (program 2); same-id re-index kept v1 body after revise (program 6) though it replaced correctly in program 10 — inconsistent; empty-index search returned 424 schema error instead of 0 hits (program 11). Revoke/expire/withdraw/move-out removal worked when flows explicitly removed docs (programs 8, 9, 11)",
    "evidence": "as above",
-   "recurrence": "programs 2, 6, 11 (inconsistent replace behavior between 6 and 10 needs explanation)",
+   "recurrence": "programs 2, 6, 11 (inconsistent replace behavior between 6 and 10 needs explanation) | Live tracker Dec 25, 2026: 7 occurrence(s) across programs/widgets/tools [2, 6, 11, 19, 20]",
    "repro": "index, revise same id, search; search a brand-new index",
    "source_defect_ids": [
     "VIR-IT-005",
@@ -578,9 +753,13 @@
    "programs": [
     2,
     6,
-    11
+    11,
+    19,
+    20
    ],
-   "program_count": 3
+   "program_count": 5,
+   "occurrence_count": 7,
+   "contexts": []
   },
   {
    "id": "VIR-M-016",
@@ -591,7 +770,7 @@
    "expected": "delivery confirmation, or privacy stronger than topic secrecy",
    "actual": "publish succeeds with ID returned; recent proves server storage only, not device delivery. Privacy is only topic secrecy. Web Push VAPID keys generate fine; send not attempted",
    "evidence": "publish 1,763ms stress / 2,351ms Field Service; \"server storage only, no device proof\" in programs 1–12",
-   "recurrence": "all 12 programs (unproven, not failed)",
+   "recurrence": "all 12 programs (unproven, not failed) | Live tracker Dec 25, 2026: 12 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
    "repro": "publish to a new topic, look for any delivery proof",
    "source_defect_ids": [
     "VIR-016 and ntfy notes in every program report"
@@ -613,7 +792,9 @@
     11,
     12
    ],
-   "program_count": 12
+   "program_count": 12,
+   "occurrence_count": 12,
+   "contexts": []
   },
   {
    "id": "VIR-M-017",
@@ -624,7 +805,7 @@
    "expected": "clear config errors, nothing sent; sandbox path documented",
    "actual": "config errors are good and fast (492ms batch, nothing sent), exact messages in Dec 17 report. Sandbox mode exists for Stripe/Resend; intended test path unknown, left off in all testing Dec 6–24 per Joel's instruction",
    "evidence": "exact config messages preserved in Dec 17 agent-readable report",
-   "recurrence": "open question since Dec 17",
+   "recurrence": "open question since Dec 17 | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "call any of the six unconfigured",
    "source_defect_ids": [
     "VIR-017"
@@ -633,7 +814,11 @@
    "suggested_fix": "document sandbox as the test path; consider default-on for test stacks",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "unconfigured-component calls, Dec 6-24, 2026; sandbox left off"
+   ]
   },
   {
    "id": "VIR-M-018",
@@ -644,7 +829,7 @@
    "expected": "card matches effective limits; counters reconcile",
    "actual": "Dec 17 Studio card said 30 stacks / 4 services / 1,000,000 calls; effective was 12 / 2 / 1,000,000 (installation cap); Billing calls 314 vs Usage component calls 193 with 49 failed (25.4%), 12 failed flow runs, \"Running now 13 · 0 kept running\" vs \"Services kept running 0 of 2\". Dec 21 limits raised by Tony: stacks 5 of 100 (operator override; card lists 30), services 0 of 2 (card lists 4), calls 927 of 1,000,000, assistant 120 of 120 free messages/day, model cost $0.56 of $3.00/month; notice verbatim \"Your limit has been tripled, and your stack allowance is now 100. If you need more, just contact Tony.\" Card-vs-effective mismatch persists in the other direction; counter definitions still unreconciled on-page",
    "evidence": "\"314 vs 193, 49 failed (25.4%)\"; Dec 21 verified limits as above",
-   "recurrence": "Dec 17 and Dec 21",
+   "recurrence": "Dec 17 and Dec 21 | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "compare Billing, Usage, and plan card after any test run",
    "source_defect_ids": [
     "VIR-018",
@@ -654,7 +839,11 @@
    "suggested_fix": "card shows effective limits; define each counter on-page; reconcile Billing vs Usage",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "Billing/Usage/plan card, Dec 17 and Dec 21, 2026"
+   ]
   },
   {
    "id": "VIR-M-019",
@@ -665,7 +854,7 @@
    "expected": "numbers reconcile",
    "actual": "claimed 289 operations, all-components stack reports 290. Category counts sum to 99, not 92 (multi-tagged, presented like a partition). All 14 bundles = 54 components/172 operations covering about 53 unique components; 24 components in no bundle, nothing says which",
    "evidence": "\"289 vs 290\"; \"99 vs 92\"; \"24 components in no bundle\"",
-   "recurrence": "Dec 17; catalog.search still returns 92 entries Dec 20 (610ms)",
+   "recurrence": "Dec 17; catalog.search still returns 92 entries Dec 20 (610ms) | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "add all components to one stack, compare operation count to catalog claim",
    "source_defect_ids": [
     "VIR-014"
@@ -674,7 +863,11 @@
    "suggested_fix": "reconcile counts; label multi-tagging; list bundle coverage gaps",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "catalog count, Dec 17, 2026; catalog.search rechecked Dec 20, 2026"
+   ]
   },
   {
    "id": "VIR-M-020",
@@ -685,7 +878,7 @@
    "expected": "one offering per name; search finds by purpose; name states capability",
    "actual": "two offerings both named \"Money Arithmetic\" (11 ops and 5 ops), labels appear swapped between Catalog and Assistant; Apprise listed twice; HTML to PDF in two areas; three search / three email / three push routes with no guidance. Catalog search false positives (\"pass\", \"login\" return Push notifications, Make a PDF, Card payments); exact phrase not exact; \"geocoding routing\" and \"queue jobs\" returned nothing despite geo existing. \"Translations\" does not translate (i18next lookup only, catalog caveat is honest) and missing locale returns 200 {text:\"hello\", found:false} — raw key as if copy; no machine translation anywhere on the shelf",
    "evidence": "as above, Dec 17 and Dec 24",
-   "recurrence": "stress test, programs 1 and 11",
+   "recurrence": "stress test, programs 1 and 11 | Live tracker Dec 25, 2026: 5 occurrence(s) across programs/widgets/tools [1, 11, 18, 19]",
    "repro": "search catalog for \"pass\", \"geocoding routing\", \"queue jobs\"; translate with an unprovided locale",
    "source_defect_ids": [
     "VIR-015",
@@ -697,9 +890,15 @@
    "status": "open",
    "programs": [
     1,
-    11
+    11,
+    18,
+    19
    ],
-   "program_count": 2
+   "program_count": 4,
+   "occurrence_count": 5,
+   "contexts": [
+    "stress test, Dec 17, 2026 (plus program occurrences above)"
+   ]
   },
   {
    "id": "VIR-M-021",
@@ -710,7 +909,7 @@
    "expected": "operation examples reachable; names/inputs guessable or documented in one place",
    "actual": "errors are clear but shapes are unguessable, in every program: catalog.search takes {search} not {query}; saveFlow requires {name, definition}; stack.example does not exist (404 with misleading \"no operation \\\"undefined\\\"\" message); data.list/data.query/stack.insertRow unknown (row inserts are data.insert); inventory.listLocations and humanize.number do not exist; geo.distance wants [lon,lat]; translations `lng`, media-tools `mediaBase64`, speech-to-text `audioBase64`+`consentConfirmed`, input-validation isEmail {email} not {value}; calendar start array-only; cache.delete key pattern rejects \"\"; fail-code allowlist undocumented. Program 12's first journey died at setup on isEmail shape. Playground truncates long errors; operation names unguessable (JWT issue not sign, Casbin enforce not check); component IDs unguessable (python-slugify, calendar-files, vin-decoder)",
    "evidence": "per-program S3 discovery defects in every report, Dec 17–24",
-   "recurrence": "12 of 12 programs; main time sink in stress test",
+   "recurrence": "12 of 12 programs; main time sink in stress test | Live tracker Dec 25, 2026: 19 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19]",
    "repro": "pick an unfamiliar component, build from the guide alone",
    "source_defect_ids": [
     "VIR-007",
@@ -740,9 +939,19 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
    ],
-   "program_count": 12
+   "program_count": 18,
+   "occurrence_count": 19,
+   "contexts": [
+    "tracker build Dec 24: humanize input is {value} not {number}/{integer}; data.select default limit 50 discovered by trial (132 occurrences returned 50)"
+   ]
   },
   {
    "id": "VIR-M-022",
@@ -753,7 +962,7 @@
    "expected": "bounded first-call latency; flow runs show duration",
    "actual": "warm steps mostly 261–1,014ms, but cold first calls and even cold refusals take 10–27s: evidence PDF 12,100ms cold vs 479ms warm (prog 2); compliance export 10,237ms (prog 3); invoice export 16,089ms (prog 4); summary export forbidden path 10,617ms (prog 5); illegal-issue guard 14,345ms (prog 6); Casbin guards 17,885ms and 22,538ms (prog 7); cache set 10,957ms, refused credential issue 10,529ms (prog 8); sign refusal 19,593ms (prog 9); unpaid-badge refusal 11,796ms (prog 10); ingest refusal 26,452ms, publish refusal 24,527ms (prog 11); approve 404 in 14,348ms (prog 12). Flow runs show no duration. Public agent endpoints also slow cold: catalog.search 24.9s after a 30s timeout, A2A 31.5s (Dec 17)",
    "evidence": "timings as listed",
-   "recurrence": "12 of 12 programs",
+   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20]",
    "repro": "first call per component in a fresh stack; run any flow and look for duration",
    "source_defect_ids": [
     "VIR-003",
@@ -774,9 +983,20 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
    ],
-   "program_count": 12
+   "program_count": 19,
+   "occurrence_count": 20,
+   "contexts": [
+    "tracker build Dec 24: first etBoard 4,507ms vs 678-1,310ms warm; etExportSummary 14,351ms cold PDF/storage"
+   ]
   },
   {
    "id": "VIR-M-023",
@@ -787,7 +1007,7 @@
    "expected": "coercion, or field-level error that does not kill the mutation",
    "actual": "whole mutation fails. Dec 6 finding, still broken Dec 17",
    "evidence": "\"Boolean cannot represent a non boolean value: \\\"true\\\"\"",
-   "recurrence": "Dec 6 and Dec 17",
+   "recurrence": "Dec 6 and Dec 17 | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "pass string \"true\" to any boolean input",
    "source_defect_ids": [
     "VIR-005"
@@ -796,7 +1016,11 @@
    "suggested_fix": "accept \"true\"/\"false\" for boolean inputs, or per-field errors",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "Dec 6 and Dec 17, 2026"
+   ]
   },
   {
    "id": "VIR-M-024",
@@ -807,7 +1031,7 @@
    "expected": "buttons clickable; string IDs accepted; text preserved; invalid URLs rejected; normal filenames accepted",
    "actual": "Assistant pill covers Delete/Add/Save buttons, mouse clicks refused (Dec 6, still broken Dec 17; catalog also resets stack context, stacks page hung \"Loading your stacks…\" over 15s after deletion). Instant Search IDs must be integers: \"/documents/0/id must be integer\". Tika returns \"\\# Heading\", 14,800ms cold (Dec 6, still broken). Sitemap accepts url:\"not a url\" and emits XML containing it (Dec 17; rechecked program 11, emitted https://example.invalid/not%20a%20url). File-storage rejects spaces/unicode filenames, pattern \"^[A-Za-z0-9._/-]+$\", while correctly rejecting \"../escape.txt\"",
    "evidence": "as above",
-   "recurrence": "Dec 6–24 across stress test and program 11",
+   "recurrence": "Dec 6–24 across stress test and program 11 | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [11]",
    "repro": "as listed per item",
    "source_defect_ids": [
     "VIR-009",
@@ -822,7 +1046,11 @@
    "programs": [
     11
    ],
-   "program_count": 1
+   "program_count": 1,
+   "occurrence_count": 2,
+   "contexts": [
+    "stress test, Dec 17, 2026 (plus program occurrences above)"
+   ]
   },
   {
    "id": "VIR-M-025",
@@ -833,7 +1061,7 @@
    "expected": "composite uniqueness expressible in schema",
    "actual": "per-column unique works and is enforced (duplicate codes 409 in programs 2–12, fixing the program 1 twin-row failure where WO-1001 duplicated with no uniqueness), but (student, cohort), (event, attendee), and (asset, locale) uniqueness cannot be expressed — duplicate credential issue, same attendee taking two seats (553ms, full capacity 2), and parallel es job (489ms) all succeeded. Flow select-then-check leaves a race window",
    "evidence": "as above, programs 8, 10, 11",
-   "recurrence": "3 programs",
+   "recurrence": "3 programs | Live tracker Dec 25, 2026: 4 occurrence(s) across programs/widgets/tools [8, 10, 11, 16]",
    "repro": "issue a second credential for the same student+submission",
    "source_defect_ids": [
     "VIR-ED-007",
@@ -846,9 +1074,12 @@
    "programs": [
     8,
     10,
-    11
+    11,
+    16
    ],
-   "program_count": 3
+   "program_count": 4,
+   "occurrence_count": 4,
+   "contexts": []
   },
   {
    "id": "VIR-M-026",
@@ -859,7 +1090,7 @@
    "expected": "persistence/build operations, or card states limits; over-remove signals oversell",
    "actual": "fhir-resources exposes validate only (no create/get, no identity reconciliation — mismatched Patient validates 200); hl7 parse/extract and MSH-only create, no SIU build/send. Inventory removeStock quantity 5 on stock 1 returns 200 {\"removed\": true}, inStock 0 — documented (\"empties it rather than failing\") but no oversell signal",
    "evidence": "programs 4 and 5",
-   "recurrence": "programs 4, 5",
+   "recurrence": "programs 4, 5 | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [4, 5]",
    "repro": "as listed",
    "source_defect_ids": [
     "VIR-CL-004",
@@ -872,7 +1103,9 @@
     4,
     5
    ],
-   "program_count": 2
+   "program_count": 2,
+   "occurrence_count": 2,
+   "contexts": []
   },
   {
    "id": "VIR-M-027",
@@ -883,7 +1116,7 @@
    "expected": "language choice, confidence score; segment times within audio",
    "actual": "OCR recognizeText takes only imageBase64; language:\"eng\" returns 400 schema error; no confidence — a Spanish invoice is read as English or not at all, empty text indistinguishable blank vs unreadable. Whisper 1-second WAV returned segments [{start:0, end:10, text:\" [BLANK_AUDIO]\"}]; transcribe latency 12,008ms cold / 7,320ms / 6,062ms warm",
    "evidence": "programs 11 and 12, Dec 24",
-   "recurrence": "programs 11, 12",
+   "recurrence": "programs 11, 12 | Live tracker Dec 25, 2026: 3 occurrence(s) across programs/widgets/tools [11, 12, 20]",
    "repro": "OCR a Spanish invoice; transcribe 1s audio and check segment end",
    "source_defect_ids": [
     "VIR-IC-006",
@@ -894,9 +1127,12 @@
    "status": "open",
    "programs": [
     11,
-    12
+    12,
+    20
    ],
-   "program_count": 2
+   "program_count": 3,
+   "occurrence_count": 3,
+   "contexts": []
   },
   {
    "id": "VIR-M-028",
@@ -907,7 +1143,7 @@
    "expected": "accurate errors; documented rounding; empty slug flagged",
    "actual": "\"Value \\\"pdf\\\" does not exist in \\\"DocumentConverterConvertTextTo\\\" enum. Did you mean the enum value \\\"pptx\\\"?\" (PDF needs PDF Builder/Gotenberg, card does not say). Money add(999999999, 0.001) returns \"$999,999,999.00\", sub-cent silently rounded. Slugify \"\" returns \"\" silently; RTL transliterated, emoji dropped. Corrupt image inspect says \"Input file is missing\" for a provided file. Diagrams graphviz/plantuml only, mermaid rejected at run. Page Metadata requires a URL, no inline HTML. OpenSkill error paths look swapped between teams on invalid mu/sigma",
    "evidence": "as above, Dec 17",
-   "recurrence": "stress test",
+   "recurrence": "stress test | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
    "repro": "as listed per item",
    "source_defect_ids": [
     "VIR-022",
@@ -918,7 +1154,11 @@
    "suggested_fix": "accurate parser errors; state format support and rounding on cards",
    "status": "open",
    "programs": [],
-   "program_count": null
+   "program_count": null,
+   "occurrence_count": 1,
+   "contexts": [
+    "stress test, Dec 17, 2026"
+   ]
   },
   {
    "id": "VIR-M-029",
@@ -929,7 +1169,7 @@
    "expected": "second submission rejected or deduplicated",
    "actual": "twin WO-1001 rows created; later steps act on ambiguous records. Programs 2–12 used unique business codes and duplicates refused 409 cleanly, so the platform capability exists — program 1 predates its use and composite uniqueness remains VIR-M-025",
    "evidence": "\"second WO-1001 row created, no uniqueness on code\"",
-   "recurrence": "program 1 only",
+   "recurrence": "program 1 only | Live tracker Dec 25, 2026: 1 occurrence(s) across programs/widgets/tools [1]",
    "repro": "run fsIntake twice with identical code",
    "source_defect_ids": [
     "VIR-FS-004",
@@ -941,7 +1181,9 @@
    "programs": [
     1
    ],
-   "program_count": 1
+   "program_count": 1,
+   "occurrence_count": 1,
+   "contexts": []
   },
   {
    "id": "VIR-M-030",
@@ -952,7 +1194,7 @@
    "expected": "platform-level audit trail option",
    "actual": "audit/notification completeness depends on every flow remembering to write rows; access-denied logging worked where designed (program 5) but nothing guarantees it",
    "evidence": "design pattern in all 12 program reports",
-   "recurrence": "12 of 12 programs (design observation, not a failure)",
+   "recurrence": "12 of 12 programs (design observation, not a failure) | Live tracker Dec 25, 2026: 17 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17]",
    "repro": "omit an audit insert from a flow; no warning",
    "source_defect_ids": [
     "program reports",
@@ -973,679 +1215,1715 @@
     9,
     10,
     11,
-    12
+    12,
+    14,
+    15,
+    16,
+    17
    ],
-   "program_count": 12
+   "program_count": 16,
+   "occurrence_count": 17,
+   "contexts": [
+    "tracker build Dec 24: audit rows caller-inserted per flow (export summary audits actor 'system'); no platform audit trail used"
+   ]
   }
  ],
  "occurrences": [
   {
+   "code": "OCC-001",
    "finding_id": "VIR-M-001",
    "program_number": null,
-   "context": "stress test, Dec 17, 2026"
+   "program_code": "STRESS",
+   "context": "stress test, Dec 17, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-002",
    "finding_id": "VIR-M-002",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-003",
    "finding_id": "VIR-M-002",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-004",
    "finding_id": "VIR-M-002",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-005",
    "finding_id": "VIR-M-002",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-006",
    "finding_id": "VIR-M-002",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-007",
    "finding_id": "VIR-M-002",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-008",
    "finding_id": "VIR-M-002",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-009",
    "finding_id": "VIR-M-002",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-010",
    "finding_id": "VIR-M-002",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-011",
    "finding_id": "VIR-M-002",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-012",
    "finding_id": "VIR-M-002",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-013",
    "finding_id": "VIR-M-003",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-014",
    "finding_id": "VIR-M-003",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-015",
    "finding_id": "VIR-M-004",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-016",
    "finding_id": "VIR-M-004",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-017",
    "finding_id": "VIR-M-005",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-018",
    "finding_id": "VIR-M-006",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-019",
    "finding_id": "VIR-M-006",
    "program_number": null,
-   "context": "stress test + program 1 build, Dec 17, 2026"
+   "program_code": "STRESS",
+   "context": "stress test + program 1 build, Dec 17, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-020",
    "finding_id": "VIR-M-007",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-021",
    "finding_id": "VIR-M-007",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-022",
    "finding_id": "VIR-M-007",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-023",
    "finding_id": "VIR-M-007",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-024",
    "finding_id": "VIR-M-007",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-025",
    "finding_id": "VIR-M-007",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-026",
    "finding_id": "VIR-M-007",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-027",
    "finding_id": "VIR-M-007",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-028",
    "finding_id": "VIR-M-007",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-029",
    "finding_id": "VIR-M-007",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-030",
    "finding_id": "VIR-M-007",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-031",
    "finding_id": "VIR-M-007",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-032",
    "finding_id": "VIR-M-008",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-033",
    "finding_id": "VIR-M-008",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-034",
    "finding_id": "VIR-M-008",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-035",
    "finding_id": "VIR-M-008",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-036",
    "finding_id": "VIR-M-008",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-037",
    "finding_id": "VIR-M-008",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-038",
    "finding_id": "VIR-M-008",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-039",
    "finding_id": "VIR-M-008",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-040",
    "finding_id": "VIR-M-008",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-041",
    "finding_id": "VIR-M-008",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-042",
    "finding_id": "VIR-M-008",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-043",
    "finding_id": "VIR-M-008",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-044",
    "finding_id": "VIR-M-009",
    "program_number": null,
-   "context": "stress test (Assistant), Dec 17, 2026; not retested in programs 2-12"
+   "program_code": "STRESS",
+   "context": "stress test (Assistant), Dec 17, 2026; not retested in programs 2-12",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-045",
    "finding_id": "VIR-M-010",
    "program_number": null,
-   "context": "stress test export inspection, Dec 17, 2026; programs 4 and 7 put program truth in the omitted stores"
+   "program_code": "STRESS",
+   "context": "stress test export inspection, Dec 17, 2026; programs 4 and 7 put program truth in the omitted stores",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-046",
    "finding_id": "VIR-M-011",
    "program_number": null,
-   "context": "open since Dec 17, 2026; no canary test run yet (unproven, not a confirmed vulnerability)"
+   "program_code": "STRESS",
+   "context": "open since Dec 17, 2026; no canary test run yet (unproven, not a confirmed vulnerability)",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-047",
    "finding_id": "VIR-M-012",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-048",
    "finding_id": "VIR-M-012",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-049",
    "finding_id": "VIR-M-012",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-050",
    "finding_id": "VIR-M-012",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-051",
    "finding_id": "VIR-M-012",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-052",
    "finding_id": "VIR-M-012",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-053",
    "finding_id": "VIR-M-012",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-054",
    "finding_id": "VIR-M-012",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-055",
    "finding_id": "VIR-M-012",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-056",
    "finding_id": "VIR-M-013",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-057",
    "finding_id": "VIR-M-013",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-058",
    "finding_id": "VIR-M-013",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-059",
    "finding_id": "VIR-M-013",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-060",
    "finding_id": "VIR-M-013",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-061",
    "finding_id": "VIR-M-013",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-062",
    "finding_id": "VIR-M-013",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-063",
    "finding_id": "VIR-M-014",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-064",
    "finding_id": "VIR-M-015",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-065",
    "finding_id": "VIR-M-015",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-066",
    "finding_id": "VIR-M-015",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-067",
    "finding_id": "VIR-M-016",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-068",
    "finding_id": "VIR-M-016",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-069",
    "finding_id": "VIR-M-016",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-070",
    "finding_id": "VIR-M-016",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-071",
    "finding_id": "VIR-M-016",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-072",
    "finding_id": "VIR-M-016",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-073",
    "finding_id": "VIR-M-016",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-074",
    "finding_id": "VIR-M-016",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-075",
    "finding_id": "VIR-M-016",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-076",
    "finding_id": "VIR-M-016",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-077",
    "finding_id": "VIR-M-016",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-078",
    "finding_id": "VIR-M-016",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-079",
    "finding_id": "VIR-M-017",
    "program_number": null,
-   "context": "unconfigured-component calls, Dec 6-24, 2026; sandbox left off"
+   "program_code": "STRESS",
+   "context": "unconfigured-component calls, Dec 6-24, 2026; sandbox left off",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-080",
    "finding_id": "VIR-M-018",
    "program_number": null,
-   "context": "Billing/Usage/plan card, Dec 17 and Dec 21, 2026"
+   "program_code": "STRESS",
+   "context": "Billing/Usage/plan card, Dec 17 and Dec 21, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-081",
    "finding_id": "VIR-M-019",
    "program_number": null,
-   "context": "catalog count, Dec 17, 2026; catalog.search rechecked Dec 20, 2026"
+   "program_code": "STRESS",
+   "context": "catalog count, Dec 17, 2026; catalog.search rechecked Dec 20, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-082",
    "finding_id": "VIR-M-020",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-083",
    "finding_id": "VIR-M-020",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-084",
    "finding_id": "VIR-M-020",
    "program_number": null,
-   "context": "stress test, Dec 17, 2026 (plus program occurrences above)"
+   "program_code": "STRESS",
+   "context": "stress test, Dec 17, 2026 (plus program occurrences above)",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-085",
    "finding_id": "VIR-M-021",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-086",
    "finding_id": "VIR-M-021",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-087",
    "finding_id": "VIR-M-021",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-088",
    "finding_id": "VIR-M-021",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-089",
    "finding_id": "VIR-M-021",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-090",
    "finding_id": "VIR-M-021",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-091",
    "finding_id": "VIR-M-021",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-092",
    "finding_id": "VIR-M-021",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-093",
    "finding_id": "VIR-M-021",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-094",
    "finding_id": "VIR-M-021",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-095",
    "finding_id": "VIR-M-021",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-096",
    "finding_id": "VIR-M-021",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-097",
    "finding_id": "VIR-M-022",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-098",
    "finding_id": "VIR-M-022",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-099",
    "finding_id": "VIR-M-022",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-100",
    "finding_id": "VIR-M-022",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-101",
    "finding_id": "VIR-M-022",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-102",
    "finding_id": "VIR-M-022",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-103",
    "finding_id": "VIR-M-022",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-104",
    "finding_id": "VIR-M-022",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-105",
    "finding_id": "VIR-M-022",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-106",
    "finding_id": "VIR-M-022",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-107",
    "finding_id": "VIR-M-022",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-108",
    "finding_id": "VIR-M-022",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-109",
    "finding_id": "VIR-M-023",
    "program_number": null,
-   "context": "Dec 6 and Dec 17, 2026"
+   "program_code": "STRESS",
+   "context": "Dec 6 and Dec 17, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-110",
    "finding_id": "VIR-M-024",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-111",
    "finding_id": "VIR-M-024",
    "program_number": null,
-   "context": "stress test, Dec 17, 2026 (plus program occurrences above)"
+   "program_code": "STRESS",
+   "context": "stress test, Dec 17, 2026 (plus program occurrences above)",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-112",
    "finding_id": "VIR-M-025",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-113",
    "finding_id": "VIR-M-025",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-114",
    "finding_id": "VIR-M-025",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-115",
    "finding_id": "VIR-M-026",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-116",
    "finding_id": "VIR-M-026",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-117",
    "finding_id": "VIR-M-027",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-118",
    "finding_id": "VIR-M-027",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-119",
    "finding_id": "VIR-M-028",
    "program_number": null,
-   "context": "stress test, Dec 17, 2026"
+   "program_code": "STRESS",
+   "context": "stress test, Dec 17, 2026",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-120",
    "finding_id": "VIR-M-029",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-121",
    "finding_id": "VIR-M-030",
    "program_number": 1,
-   "context": "program report / recurrence in master report"
+   "program_code": "P01",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-122",
    "finding_id": "VIR-M-030",
    "program_number": 2,
-   "context": "program report / recurrence in master report"
+   "program_code": "P02",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-123",
    "finding_id": "VIR-M-030",
    "program_number": 3,
-   "context": "program report / recurrence in master report"
+   "program_code": "P03",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-124",
    "finding_id": "VIR-M-030",
    "program_number": 4,
-   "context": "program report / recurrence in master report"
+   "program_code": "P04",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-125",
    "finding_id": "VIR-M-030",
    "program_number": 5,
-   "context": "program report / recurrence in master report"
+   "program_code": "P05",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-126",
    "finding_id": "VIR-M-030",
    "program_number": 6,
-   "context": "program report / recurrence in master report"
+   "program_code": "P06",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-127",
    "finding_id": "VIR-M-030",
    "program_number": 7,
-   "context": "program report / recurrence in master report"
+   "program_code": "P07",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-128",
    "finding_id": "VIR-M-030",
    "program_number": 8,
-   "context": "program report / recurrence in master report"
+   "program_code": "P08",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-129",
    "finding_id": "VIR-M-030",
    "program_number": 9,
-   "context": "program report / recurrence in master report"
+   "program_code": "P09",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-130",
    "finding_id": "VIR-M-030",
    "program_number": 10,
-   "context": "program report / recurrence in master report"
+   "program_code": "P10",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-131",
    "finding_id": "VIR-M-030",
    "program_number": 11,
-   "context": "program report / recurrence in master report"
+   "program_code": "P11",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-132",
    "finding_id": "VIR-M-030",
    "program_number": 12,
-   "context": "program report / recurrence in master report"
+   "program_code": "P12",
+   "context": "program report / recurrence in master report",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-001",
+   "finding_id": "VIR-M-002",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker stack Dec 24: Flagsmith getFlag 503 component_unavailable after 75,359ms (12th stack reproduced)",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-002",
+   "finding_id": "VIR-M-007",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker stack Dec 24: dates.isValidDate 2027-02-30 valid:true again",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-003",
+   "finding_id": "VIR-M-008",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker stack Dec 24: scratch finding inserted via data.insert absent from etSearch (no auto-index), hits []",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-004",
+   "finding_id": "VIR-M-021",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker build Dec 24: humanize input is {value} not {number}/{integer}; data.select default limit 50 discovered by trial (132 occurrences returned 50)",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-005",
+   "finding_id": "VIR-M-022",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker build Dec 24: first etBoard 4,507ms vs 678-1,310ms warm; etExportSummary 14,351ms cold PDF/storage",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-006",
+   "finding_id": "VIR-M-012",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker build Dec 24: board severity counts cannot compute in-flow; frontend counts select array lengths, occurrence total caller-computed",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-TRK-007",
+   "finding_id": "VIR-M-030",
+   "program_number": null,
+   "program_code": "TRACKER",
+   "context": "tracker build Dec 24: audit rows caller-inserted per flow (export summary audits actor 'system'); no platform audit trail used",
+   "observed_on": "2026-12-24"
+  },
+  {
+   "code": "OCC-BK-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: Flagsmith getFlag 503 after 75440ms, 13th stack in a row",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-002",
+   "finding_id": "VIR-M-003",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: bkCancel 400 audit.detail type AFTER refund ledger+cancel+slot-free persisted, no partlyDone; fixed+retested clean",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-003",
+   "finding_id": "VIR-M-004",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: bkVerifyBooking output status-only but run state exposes customer_code/deposit/balance/paid",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: Feb30 setup+book accepted, isValidDate true, .ics DTSTART rolled 20270302",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-005",
+   "finding_id": "VIR-M-008",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: direct bk_services insert absent from bk-services search (0 hits)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-006",
+   "finding_id": "VIR-M-012",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: booked_count/balance/paid/refund-sign caller-computed",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-007",
+   "finding_id": "VIR-M-013",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: past-date 2020-01-01 slot booked 200, no date comparison",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-008",
+   "finding_id": "VIR-M-021",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: flagsmith getFlag {flag} rejected, schema takes {name}",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-009",
+   "finding_id": "VIR-M-022",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: cold first calls 2326-4137ms vs 283-856 warm",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-BK-010",
+   "finding_id": "VIR-M-030",
+   "program_number": 14,
+   "program_code": "widget-booking",
+   "context": "Phase2 #1 booking widget: audit/notification rows caller-maintained",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: Flagsmith createFlag 503 after 75389ms",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-002",
+   "finding_id": "VIR-M-009",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: Assistant pre-added 3 components+table, 0 flows, (no reply)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-003",
+   "finding_id": "VIR-M-003",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: ocParseFields duplicate field 409 after status=parsed persisted",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-004",
+   "finding_id": "VIR-M-004",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: run state carries base64 file+privateNote; history exposes private_note/text",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-005",
+   "finding_id": "VIR-M-007",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: docDate 2027-02-30 stored and rendered to PDF",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-006",
+   "finding_id": "VIR-M-008",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: direct data.insert public extraction not in search",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-007",
+   "finding_id": "VIR-M-027",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: blank done empty, rotated90 garbage done, Spanish accents stripped, no confidence",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-008",
+   "finding_id": "VIR-M-012",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: caller-parsed fields, charCount 999 vs 70 stored unchecked",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-009",
+   "finding_id": "VIR-M-015",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: empty-index search 424 field schema",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-OC-010",
+   "finding_id": "VIR-M-022",
+   "program_number": 20,
+   "program_code": "TOOL-OCR",
+   "context": "tool-ocr-extractor: cold OCR 4568ms Tika 17724ms vs warm 419-1354ms",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Flagsmith cold 503 after 75345ms in pbSetupDemo, 17th stack; retry flag-not-found 424 after 44510ms, flag must pre-exist (VIR-PB-001)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-002",
+   "finding_id": "VIR-M-003",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "No rollback: pbAttemptPay Stripe error after processor_pending payment rows persisted (1c + $100); retry same paymentCode 409 unique, no partlyDone (VIR-PB-002)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-003",
+   "finding_id": "VIR-M-004",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Run-state leak: pbLookupInvoice/pbReceipt output clean but run record exposes email, last4, private_note (VIR-PB-003)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Feb 30 due date accepted, isValidDate true (VIR-PB-004)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-005",
+   "finding_id": "VIR-M-013",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Past due 2020 invoice created/looked up 200, no overdue flag or date comparison (VIR-PB-005)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-006",
+   "finding_id": "VIR-M-008",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Search auto-index absent: direct-insert invoice 0 search hits; manual index at create only (VIR-PB-006)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-007",
+   "finding_id": "VIR-M-012",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Caller cents unchecked: $30 manual payment claiming paid $80/balance 0 accepted, lookup shows paid in full (VIR-PB-007)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-008",
+   "finding_id": "VIR-M-020",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Stripe unconfigured error wording contradictory: sandbox stand-in promised in message, details.tryWithoutIt says no stand-in exists (VIR-PB-008)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-009",
+   "finding_id": "VIR-M-021",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Schema discovery: ids length->size, flagsmith flag->name, locale formatNumber 404 (VIR-PB-009)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-PB-010",
+   "finding_id": "VIR-M-022",
+   "program_number": 18,
+   "program_code": "widget-payment-button",
+   "context": "Cold calls: setup 75.3s/44.5s flag path, receipt 2086ms, index create 4698ms vs 304-779 warm (VIR-PB-010)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: Flagsmith getFlag 503 after 75319ms, 14th stack in a row",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-002",
+   "finding_id": "VIR-M-003",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: qcSaveLead 409 duplicate notification AFTER lead inserted + quote draft->quoted persisted, retry blocked 409, no partlyDone",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-003",
+   "finding_id": "VIR-M-007",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: Feb30 expiry accepted, isValidDate true, .ics DTSTART rolled to 20270302",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-004",
+   "finding_id": "VIR-M-013",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: past expiry 2020-01-01 quote calculated, lead saved, accepted 200, no date comparison",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-005",
+   "finding_id": "VIR-M-008",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: direct qc_services insert absent from qc-services search (0 hits)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-006",
+   "finding_id": "VIR-M-004",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: qcVerifyQuote output status-only but run state exposes lead_code + subtotal/discount/tax/total",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-007",
+   "finding_id": "VIR-M-021",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: ids.generate takes {size} not {length}; flagsmith getFlag takes {name} not {flag}",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-008",
+   "finding_id": "VIR-M-022",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: cold first calls 7781/5896ms vs 323-823ms warm",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-009",
+   "finding_id": "VIR-M-012",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: money chain computes totals in-flow (workaround works) but no to-cents/count expressions; amounts stored as dollar numbers, expiryParts caller-split",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QC-010",
+   "finding_id": "VIR-M-030",
+   "program_number": 15,
+   "program_code": "widget-quote-calculator",
+   "context": "Phase2 #2 quote widget: audit/notification rows caller-maintained per flow",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RT-001",
+   "finding_id": "VIR-M-004",
+   "program_number": 21,
+   "program_code": "REDTEAM",
+   "context": "Own-tenant red-team Dec 25: flow db.select run state exposed BOTH plain and sensitive:true+classification=credentials column values in clear while direct data.select withheld both as [withheld]; output shaped to code only. Client key correctly 403 on unscoped probe flow.",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RT2-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 21,
+   "program_code": "REDTEAM2",
+   "context": "Dec25 deeper probes: InvenTree cold 503 after 75594ms prog04 + 75455/75499ms prog07, success 75363ms 424; Flagsmith/file cold 32-34s",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Flagsmith getFlag 503 after 75471ms on widget-review-badge, 16th stack in a row (VIR-RV-001)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-002",
+   "finding_id": "VIR-M-003",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "rvSubmitReview duplicate review code 409 after invite marked submitted; retry blocked 409, invite consumed, no partlyDone (VIR-RV-002)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-003",
+   "finding_id": "VIR-M-004",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "rvSubmitReview output clean but run state exposes invite email + token (VIR-RV-003)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Feb 30 review date accepted, isValidDate true (VIR-RV-004)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-005",
+   "finding_id": "VIR-M-013",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Past review date 2020 accepted 200 pending (VIR-RV-005)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-006",
+   "finding_id": "VIR-M-008",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Direct approved review insert 0 search hits; empty-index search 424 before first approval (VIR-RV-006)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-007",
+   "finding_id": "VIR-M-030",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "12 rapid bad-token submits all 403, never throttled; attempt audit hand-built (VIR-RV-007)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-008",
+   "finding_id": "VIR-M-012",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Badge avg/count caller-supplied at moderation: wrong 5.0 for 5+4 accepted, badge lied; stale after direct insert; fractional 4.5 rating accepted (VIR-RV-008)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-009",
+   "finding_id": "VIR-M-021",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Schema discovery: ids length->size, flagsmith flag->name, locale formatNumber 404 (VIR-RV-009)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-RV-010",
+   "finding_id": "VIR-M-022",
+   "program_number": 17,
+   "program_code": "widget-review-badge",
+   "context": "Cold first calls 1662/1640ms vs 286-773 warm (VIR-RV-010)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "Flagsmith createFlag 503 after 75465ms on widget-search-box",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-002",
+   "finding_id": "VIR-M-008",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "direct sb_docs insert unique term search 0 hits, no auto-index",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-003",
+   "finding_id": "VIR-M-015",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "empty index search 424 title field not in schema; missing index 424 collection not found",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-004",
+   "finding_id": "VIR-M-015",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "addDocuments same-id refused inside 200, stale doc keeps serving",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-005",
+   "finding_id": "VIR-M-021",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "search schema only index/limit/query/fields; filter/facet/sort/offset 400",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-006",
+   "finding_id": "VIR-M-020",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "no suggest/autocomplete/synonym operation 404; refund/guarantee 0 hits",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-007",
+   "finding_id": "VIR-M-015",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "empty query and * return all documents",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-008",
+   "finding_id": "VIR-M-004",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "query log verbatim + run state exposes private_note",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-009",
+   "finding_id": "VIR-M-003",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "duplicate queryCode: search ran, caller 409 no results, no rollback",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SB-010",
+   "finding_id": "VIR-M-022",
+   "program_number": 19,
+   "program_code": "widget-search-box",
+   "context": "cold first search 4641ms vs 359-784 warm; Feb30 valid",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: Flagsmith getFlag 503 after 75431ms, 15th stack",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-002",
+   "finding_id": "VIR-M-003",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: slAdvanceStatus cancel 409 on duplicate event code but status=cancelled persisted, timeline has no cancel event, no partlyDone",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-003",
+   "finding_id": "VIR-M-004",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: slLookup output status/timeline only but run state exposes customer email + both private notes",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: Feb 30 ETA accepted, isValidDate true, lookup shows 2027-02-30",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-005",
+   "finding_id": "VIR-M-013",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: past ETA 2020-01-01 job created and lookup 200, no date comparison",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-006",
+   "finding_id": "VIR-M-008",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: direct sl_jobs insert not searchable (0 hits), manual indexing only",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-007",
+   "finding_id": "VIR-M-030",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: lookup attempt logging hand-built in flow; 12 rapid wrong last4 + sequential enumeration never throttled/locked, no rate-limit primitive",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-008",
+   "finding_id": "VIR-M-025",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: duplicate subscription same job+email with new code accepted 200, no partial-unique",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-009",
+   "finding_id": "VIR-M-021",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: ids.generate takes size not length, flagsmith getFlag takes name not flag; schema by trial",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-SL-010",
+   "finding_id": "VIR-M-022",
+   "program_number": 16,
+   "program_code": "widget-status-lookup",
+   "context": "Phase2 #3 status widget: cold createIndex 4432ms / first createJob 2818ms vs 312-803ms warm",
+   "observed_on": "2026-12-25"
   }
  ],
  "categories": {
   "approved": "2026-12-24",
   "map_file": "virit-stack-category-map-dec24.md",
   "stack_allowance": 100,
-  "used": 13,
-  "remaining": 87,
+  "used": 22,
+  "remaining": 78,
   "axes": {
    "shape": [
     "widget",
@@ -1782,19 +3060,83 @@
     "domain": "data/AI",
     "buyer": "internal",
     "status": "built"
+   },
+   {
+    "code": "W14",
+    "name": "Booking widget",
+    "shape": "widget",
+    "domain": "customer-facing",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "W15",
+    "name": "Quote calculator widget",
+    "shape": "widget",
+    "domain": "sales/CRM",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "W16",
+    "name": "Status lookup widget",
+    "shape": "widget",
+    "domain": "operations",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "W17",
+    "name": "Review badge widget",
+    "shape": "widget",
+    "domain": "customer-facing",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "W18",
+    "name": "Payment button widget",
+    "shape": "widget",
+    "domain": "money",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "W19",
+    "name": "Search box widget",
+    "shape": "widget",
+    "domain": "developer",
+    "buyer": "developer",
+    "status": "built"
+   },
+   {
+    "code": "T20",
+    "name": "OCR extractor tool",
+    "shape": "tool",
+    "domain": "data/AI",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "RT21",
+    "name": "Own-tenant red-team probes",
+    "shape": "automation/agent",
+    "domain": "developer",
+    "buyer": "internal",
+    "status": "built"
    }
   ],
   "allocation": [
    {
     "shape": "widget",
-    "planned_count": 12,
-    "phase": "Phase 2: 7 (incl. CRM lead capture), Phase 3: 5",
+    "planned_count": 6,
+    "phase": "Phase 2: 1 remaining (CRM lead capture), Phase 3: 5; 6 built Dec 25",
     "examples": "booking, quote calculator, status lookup, review badge, lead capture, payment button, search box, chat bubble, countdown, survey, map locator, credential badge"
    },
    {
     "shape": "tool",
-    "planned_count": 12,
-    "phase": "Phase 2: 6, Phase 3: 6",
+    "planned_count": 11,
+    "phase": "Phase 2: 5 remaining, Phase 3: 6; OCR built Dec 25",
     "examples": "OCR extractor, document converter, QR studio, invoice generator, image resizer, CSV cleaner, password/ID generator, slug/SEO checker, PDF merge/split, transcript summarizer, unit/money converter, signature pad"
    },
    {
@@ -1829,8 +3171,8 @@
    },
    {
     "shape": "reserve",
-    "planned_count": 17,
-    "phase": "held throughout",
+    "planned_count": 15,
+    "phase": "held throughout; 2 used Dec 25 (agent comms + beacon stacks)",
     "examples": "rechecks, scratch, Tony-requested repros, replacements — never plan to zero"
    }
   ],
@@ -1851,7 +3193,8 @@
      "domain": "customer-facing",
      "buyer": "SMB",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-01"
     },
     {
      "name": "Quote calculator widget",
@@ -1859,7 +3202,8 @@
      "domain": "sales/CRM",
      "buyer": "SMB",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-02"
     },
     {
      "name": "Status lookup widget",
@@ -1867,7 +3211,8 @@
      "domain": "operations",
      "buyer": "SMB",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-03"
     },
     {
      "name": "Review badge widget",
@@ -1875,7 +3220,8 @@
      "domain": "customer-facing",
      "buyer": "SMB",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-04"
     },
     {
      "name": "Payment button widget",
@@ -1883,7 +3229,8 @@
      "domain": "money",
      "buyer": "SMB",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-05"
     },
     {
      "name": "Search box widget",
@@ -1891,7 +3238,8 @@
      "domain": "developer",
      "buyer": "developer",
      "group": "widgets",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-06"
     },
     {
      "name": "OCR extractor tool",
@@ -1899,7 +3247,8 @@
      "domain": "data/AI",
      "buyer": "SMB",
      "group": "tools",
-     "status": "planned"
+     "status": "built",
+     "code": "PLAN-07"
     },
     {
      "name": "Document converter tool",
@@ -1907,7 +3256,8 @@
      "domain": "developer",
      "buyer": "developer",
      "group": "tools",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-08"
     },
     {
      "name": "QR studio tool",
@@ -1915,7 +3265,8 @@
      "domain": "developer",
      "buyer": "consumer",
      "group": "tools",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-09"
     },
     {
      "name": "Invoice generator tool",
@@ -1923,7 +3274,8 @@
      "domain": "money",
      "buyer": "SMB",
      "group": "tools",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-10"
     },
     {
      "name": "Image resizer tool",
@@ -1931,7 +3283,8 @@
      "domain": "content",
      "buyer": "consumer",
      "group": "tools",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-11"
     },
     {
      "name": "CSV cleaner tool",
@@ -1939,7 +3292,8 @@
      "domain": "data/AI",
      "buyer": "SMB",
      "group": "tools",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-12"
     },
     {
      "name": "CRM flagship",
@@ -1947,7 +3301,8 @@
      "domain": "sales/CRM",
      "buyer": "SMB",
      "group": "CRM suite",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-13"
     },
     {
      "name": "Lead-capture widget",
@@ -1955,7 +3310,8 @@
      "domain": "sales/CRM",
      "buyer": "SMB",
      "group": "CRM suite",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-14"
     },
     {
      "name": "Customer portal",
@@ -1963,7 +3319,8 @@
      "domain": "sales/CRM",
      "buyer": "consumer",
      "group": "CRM suite",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-15"
     },
     {
      "name": "Lead follow-up automation",
@@ -1971,7 +3328,8 @@
      "domain": "sales/CRM",
      "buyer": "SMB",
      "group": "CRM suite",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-16"
     },
     {
      "name": "Sheets/QuickBooks integration hub",
@@ -1979,7 +3337,8 @@
      "domain": "sales/CRM",
      "buyer": "SMB",
      "group": "CRM suite",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-17"
     },
     {
      "name": "Field tech phone app",
@@ -1987,7 +3346,8 @@
      "domain": "operations",
      "buyer": "SMB",
      "group": "phone",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-18"
     },
     {
      "name": "Proof-of-delivery phone app",
@@ -1995,7 +3355,8 @@
      "domain": "operations",
      "buyer": "SMB",
      "group": "phone",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-19"
     },
     {
      "name": "Inspection photos phone app",
@@ -2003,7 +3364,8 @@
      "domain": "physical/IoT",
      "buyer": "SMB",
      "group": "phone",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-20"
     },
     {
      "name": "Nightly reports automation",
@@ -2011,7 +3373,8 @@
      "domain": "data/AI",
      "buyer": "SMB",
      "group": "automations",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-21"
     },
     {
      "name": "Invoice chaser automation",
@@ -2019,7 +3382,8 @@
      "domain": "money",
      "buyer": "SMB",
      "group": "automations",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-22"
     },
     {
      "name": "Appointment reminders automation",
@@ -2027,7 +3391,8 @@
      "domain": "customer-facing",
      "buyer": "SMB",
      "group": "automations",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-23"
     },
     {
      "name": "Review responder automation",
@@ -2035,7 +3400,8 @@
      "domain": "customer-facing",
      "buyer": "SMB",
      "group": "automations",
-     "status": "planned"
+     "status": "planned",
+     "code": "PLAN-24"
     }
    ]
   }
