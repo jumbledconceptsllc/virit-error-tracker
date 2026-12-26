@@ -51,6 +51,39 @@ own errors. **Not yet shared with Tony.**
   (agent-readable; severities, exact errors, recurrence counts, open
   questions). Each program repo also carries its own `findings.md`.
 
+## Shared verification handoff
+
+`reviews.json` is a separate review ledger. It does not overwrite the original
+finding or write to the live ViRit stack. The board shows the reported status
+and the shared review status side by side; open a row to see the review history.
+An empty ledger means **unreviewed**, not that anything passed or failed.
+
+From a branch, run `node tools/review.cjs queue` to list findings and review
+states. After actually checking a report, append an event. For example:
+
+```sh
+node tools/review.cjs add '{"finding":"VIR-M-001","action":"confirmed","actor":"Codex","revision":"release-id","environment":"isolated test","evidence":"reproduced; see evidence reference"}'
+```
+
+Use `confirmed` for a reproduced finding; `not-reproduced` for an inconclusive
+or unsuccessful reproduction; `fix-ready` after the fix has been checked on the
+named revision; `joel-verified` after Joel or his agent independently rechecks
+that same revision; and `regressed` if a checked fix fails again. A `fix-ready`
+event requires a prior confirmation or regression; `joel-verified` requires a
+different named checker and the same revision as the fix. Each event also records
+where it was checked and its evidence. The tool supplies a timestamp if omitted.
+
+Commit the changed ledger to a branch and propose it for review. Joel or his
+agent can add the independent recheck in a later change; nothing here silently
+declares an original finding fixed or changes Joel's source data. Git history
+and the retained events provide a history, but the names are claims, not proof
+of identity, and someone with write access can edit the file. Put only material
+appropriate for this public repository in evidence; keep private evidence in an
+authorized private location. Do not put passwords, tokens, or customer data here.
+
+`node --test test/reviews.test.cjs` checks the state transitions. This is a
+repository-based handoff, not a live multi-user editing system or a scheduler.
+
 ## Import the SQL
 
 ```bash
