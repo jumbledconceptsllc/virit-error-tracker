@@ -84,6 +84,25 @@ authorized private location. Do not put passwords, tokens, or customer data here
 `node --test test/reviews.test.cjs` checks the state transitions. This is a
 repository-based handoff, not a live multi-user editing system or a scheduler.
 
+## Public demo collections
+
+The Programs and demos section starts with Joel's existing programs and adds
+separate Tony & Codex and Muse views. The 13 Practice Area links are public
+frontend starters; they are **not** claims that the projects are connected to
+ViRit. Muse starts empty. Add further collections by editing
+`public-collections.json`; no change to the page code is needed. A collection
+can contain public demo links and its own findings with unique IDs. Those
+findings use the same `reviews.json` handoff and `tools/review.cjs` queue.
+
+This repository and the page are public. Only add demos and finding details
+that are explicitly approved for public display. Do not add private repository
+URLs, unpublished code, credentials, private test results, or customer data.
+The loader rejects non-HTTPS links, credentials, query strings and common Git
+repository hosts, but it cannot determine whether a domain or its contents are
+actually public-safe: the person adding it must check. Private examples can
+remain in a separate access-controlled system and are not published by this
+feature. For automated checks, run `node --test test/*.test.cjs`.
+
 ## Import the SQL
 
 ```bash
