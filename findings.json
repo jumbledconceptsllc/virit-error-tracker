@@ -2,25 +2,25 @@
  "meta": {
   "title": "ViRit error tracker — source data",
   "generated": "2026-12-25",
-  "source_report": "virit-master-report-for-tony-dec24.md + Phase 2 widget/tool reports + own-tenant red-team Dec 25; tracker itself NOT yet shared with Tony. Beacon message planted in ViRit stacks Dec 25, 2026; no genuine reply from Tony agent yet (REPLY-001 was in-stack Assistant impersonation).",
+  "source_report": "virit-master-report-for-tony-dec24.md + Phase 2 widget/tool reports + red-team + frontend-first invoice + agent-access finding Dec 25; tracker itself NOT yet shared with Tony. Beacon planted Dec 25, 2026; no genuine reply from Tony agent yet (REPLY-001 was in-stack Assistant impersonation). 13 repo suggestions submitted via Updates form Dec 25, all queued for factory.",
   "product": "virit.wesolvdit.com",
   "environment": "Joel's owner account, workspace Big Perro's workspace, Studio plan $79/mo test mode, renews Jan 6, 2027, no real card charged",
   "data_note": "Fake test data only. No real charges. No email/SMS/push to real recipients. No external service credentials entered.",
   "counts": {
-   "findings": 30,
-   "programs": 20,
-   "occurrences": 211,
+   "findings": 31,
+   "programs": 23,
+   "occurrences": 244,
    "severity": {
     "S0": 1,
-    "S1": 10,
+    "S1": 11,
     "S2": 13,
     "S3": 6
    },
-   "built_stacks": 22,
+   "built_stacks": 25,
    "stack_allowance": 100,
-   "remaining_stacks": 78,
+   "remaining_stacks": 75,
    "planned_phase2": 24,
-   "phase2_built": 7
+   "phase2_built": 10
   },
   "fixed_positives": [
    "OCR FIXED Dec 24, 2026 (was VIR-019 S1 Dec 17): read \"INVOICE 6400 LOSS 2027-03-09\" exactly, 647-812ms, three times; remaining OCR API thinness is VIR-M-027 (open).",
@@ -28,10 +28,10 @@
    "Limits raised Dec 21, 2026: stacks 100, assistant 120 free messages/day (card mismatch remains VIR-M-018)."
   ],
   "notes": [
-   "All 30 findings open; VIR-M-011/016 open-unproven (red-team Dec 25 evidenced in-workspace isolation for tables/keys/search/cache/inventory/flags/files/GraphQL; cross-account still unproven), VIR-M-030 design observation.",
-   "Occurrences pulled live from et_occurrences Dec 25, 2026: 211 rows (139 through Dec 24 incl. 7 tracker dogfooding + 72 Dec 25: 6 widgets x10, OCR x10, red-team x2).",
-   "Program numbering: 1-12 cohesive programs, 13 = tracker stack itself (occurrences program_number 0/TRACKER), 14-19 widgets, 20 OCR tool, 21 red-team probes; program_number null = stress/context.",
-   "Category map approved Dec 24; Dec 25 built widgets 6/6 + OCR tool (Phase 2 7 of 24); 22 stacks used, 78 remain.",
+   "All 31 findings open; VIR-M-011/016 open-unproven, VIR-M-030 design observation, VIR-M-031 agent pathway incomplete (added Dec 25, 2026 at Joel direction).",
+   "Occurrences pulled live from et_occurrences Dec 25, 2026: 244 rows (211 through OCR/red-team + converter/QR/invoice 30 + agent-access 3).",
+   "Program numbering: 1-12 programs, 13 tracker itself (program_number 0/TRACKER), 14-19 widgets, 20 OCR, 21 converter + red-team (live numbering collision), 22 QR, 23 invoice, 24 agent-access; null = stress/context.",
+   "Phase 2 built 10 of 24 (widgets 6/6, tools OCR/converter/QR/invoice); 25 stacks used incl. comms/beacon, 75 remain.",
    "Beacon planted Dec 25, 2026 for Tony agent; no genuine reply yet; tracker not shared with Tony."
   ]
  },
@@ -228,13 +228,43 @@
   },
   {
    "number": 21,
-   "name": "Own-tenant red-team probes",
+   "name": "Document converter tool + own-tenant red-team probes",
+   "components": 14,
+   "tables": 2,
+   "flows": 10,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-tool-converter/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-tool-converter",
+   "headline": "Converter: Markdown/HTML/office to PDF self-verified in-flow, docx roundtrip exact. Red-team: key scope/canary/GraphQL PASS, sensitive flow-state leak FAIL. Both recorded under live program_number 21 (numbering collision in source scripts)"
+  },
+  {
+   "number": 22,
+   "name": "QR studio tool",
+   "components": 14,
+   "tables": 2,
+   "flows": 12,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-tool-qr/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-tool-qr",
+   "headline": "Every generated code decode-verified in-flow; WiFi/vCard/EAN-13 exact; no branded styling, WiFi escaping missing"
+  },
+  {
+   "number": 23,
+   "name": "Invoice generator tool (frontend-first)",
+   "components": 14,
+   "tables": 3,
+   "flows": 12,
+   "demo_url": "https://jumbledconceptsllc.github.io/virit-tool-invoice/",
+   "repo_url": "https://github.com/jumbledconceptsllc/virit-tool-invoice",
+   "headline": "Frontend+REST contract built blind first; Assistant prompt built nothing ((no reply), 0 tables/flows); manual backend compliance 5 pass/4 partial/3 fail, +71-line adapter tax"
+  },
+  {
+   "number": 24,
+   "name": "Agent-access pathway probes",
    "components": 0,
    "tables": 0,
    "flows": 0,
    "demo_url": "",
    "repo_url": "",
-   "headline": "Client/build key scope + cross-stack canary + GraphQL + stateful stores PASS; sensitive-column flow-state leak FAIL; no rate limiting"
+   "headline": "No account-level agent API: provisioning, Assistant, shelf suggestions, billing/export/delete browser-only; MCP catalog-only (VIR-M-031)"
   }
  ],
  "findings": [
@@ -271,7 +301,7 @@
    "expected": "first response inside a normal request budget, or a fast honest 503",
    "actual": "Flagsmith first call failed 503 component_unavailable after ~75s in program after program; warm retry sometimes still slow (34,625ms program 11; 43,505ms program 3); flag must pre-exist, warm answer is then 404 \"Given feature not found\". InvenTree 503 after 75,503ms and again 75,401ms, first success 56,237ms (program 4); Medusa setupStore 46,349ms; Traccar registerDevice 21,352ms vs 541ms warm. Stress test Flagsmith createFlag took 114,673ms; UI warns first run \"can take up to 4 minutes\"; InvenTree message says \"given up to 15 minutes\". Error body itself is good: retryable, retryAfterSeconds 20, \"Nothing was done\"",
    "evidence": "75,405ms / 75,464ms / 75,512ms (prog 1); 75.4s + 75.5s twice (prog 2); 75,346ms (prog 3); 75,503ms + 75,401ms (prog 4); 75,323ms (prog 6); 75,393ms (prog 7); 75,478ms (prog 8); 75,433ms (prog 9); 75,472ms (prog 10); 75,375ms (prog 11); 75,526ms (prog 12)",
-   "recurrence": "11 of 12 programs (all except program 5, whose FHIR/HL7/calendar first calls were 1,293–1,851ms in-process class) | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21]",
+   "recurrence": "11 of 12 programs (all except program 5, whose FHIR/HL7/calendar first calls were 1,293–1,851ms in-process class) | Live tracker Dec 25, 2026: 23 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]",
    "repro": "fresh/idle stack, first Flagsmith or InvenTree call",
    "source_defect_ids": [
     "VIR-001",
@@ -309,10 +339,12 @@
     18,
     19,
     20,
-    21
+    21,
+    22,
+    23
    ],
-   "program_count": 19,
-   "occurrence_count": 20,
+   "program_count": 21,
+   "occurrence_count": 23,
    "contexts": [
     "tracker stack Dec 24: Flagsmith getFlag 503 component_unavailable after 75,359ms (12th stack reproduced)"
    ]
@@ -359,7 +391,7 @@
    "expected": "output shaping is a privacy boundary; sensitive columns withheld everywhere",
    "actual": "program 2 run state exposed `password_hash` in clear via db.select step result while table reads withhold it. Program 12 public-status output is code + status only and the private token never appears, but the run record includes state.steps.claim in full: claimant_code, claimed/reserve/approved/paid cents, fingerprint, policy code — anyone holding the public frontend client key receives the money trail the output tried to withhold",
    "evidence": "VIR-IT-001 (S1, Dec 17); VIR-IC-002 (S2, Dec 24), same class",
-   "recurrence": "programs 2 and 12, opposite ends of the spectrum | Live tracker Dec 25, 2026: 10 occurrence(s) across programs/widgets/tools [2, 12, 14, 15, 16, 17, 18, 19, 20, 21]",
+   "recurrence": "programs 2 and 12, opposite ends of the spectrum | Live tracker Dec 25, 2026: 13 occurrence(s) across programs/widgets/tools [2, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]",
    "repro": "run any flow whose steps select sensitive rows; inspect run record state",
    "source_defect_ids": [
     "VIR-IT-001",
@@ -378,10 +410,12 @@
     18,
     19,
     20,
-    21
+    21,
+    22,
+    23
    ],
-   "program_count": 10,
-   "occurrence_count": 10,
+   "program_count": 12,
+   "occurrence_count": 13,
    "contexts": []
   },
   {
@@ -443,7 +477,7 @@
    "expected": "Feb 30 rejected everywhere",
    "actual": "valid:true in every recheck; stored verbatim (cold-chain event_time, marketplace order_date); Field Service .ics DTSTART silently rolled to 20270302. Contrast program 5: fhir-resources.validate refuses the same dob, 400 \"birthDate Input should be a valid date or datetime, day value is outside expected range\" — components disagree, flows must route date truth through FHIR or equivalent. Calendar typed date partially fixed since Dec 6: array [Y,M,D,H,M] works, text/ISO still cannot feed createEvent without manual mapping. DST-nonexistent time also silently accepted: date-parser \"March 14, 2027 2:30 AM\" America/Los_Angeles returned {\"date\":\"2027-03-14T02:30:00\"} with no warning (VIR-CL-002)",
    "evidence": "valid:true at 324–612ms across programs 3–12; \"DTSTART silently rolled to 20270302\"",
-   "recurrence": "every program that rechecked it, Dec 17–24, still present Dec 24 | Live tracker Dec 25, 2026: 19 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20]",
+   "recurrence": "every program that rechecked it, Dec 17–24, still present Dec 24 | Live tracker Dec 25, 2026: 21 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22]",
    "repro": "schedule/order/file anything for 2027-02-30",
    "source_defect_ids": [
     "VIR-FS-003",
@@ -480,10 +514,12 @@
     16,
     17,
     18,
-    20
+    20,
+    21,
+    22
    ],
-   "program_count": 18,
-   "occurrence_count": 19,
+   "program_count": 20,
+   "occurrence_count": 21,
    "contexts": [
     "tracker stack Dec 24: dates.isValidDate 2027-02-30 valid:true again"
    ]
@@ -497,7 +533,7 @@
    "expected": "new data findable, or indexing requirement documented with working example",
    "actual": "found 0 every time; only flow-indexed documents are discoverable. Dec 6 finding, still broken Dec 24. Stress test: listIndexes returned [] after insert; manual indexing schema poorly documented. Related: index goes stale after revocation (VIR-IT-005); same-id re-index did not replace body in program 6 (stale v1 after revise) though same-id re-index did replace in program 10; empty index search errors 424 \"Could not find a field named `title` in the schema\" instead of 0 hits (program 11)",
    "evidence": "\"listIndexes=[]\" after insert; direct-insert canaries found 0 in programs 1–12; flow-indexed records found in 328–658ms",
-   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20]",
+   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 23 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]",
    "repro": "insert row with unique term outside a flow, search for it",
    "source_defect_ids": [
     "VIR-010",
@@ -536,10 +572,13 @@
     17,
     18,
     19,
-    20
+    20,
+    21,
+    22,
+    23
    ],
-   "program_count": 19,
-   "occurrence_count": 20,
+   "program_count": 22,
+   "occurrence_count": 23,
    "contexts": [
     "tracker stack Dec 24: scratch finding inserted via data.insert absent from etSearch (no auto-index), hits []"
    ]
@@ -553,7 +592,7 @@
    "expected": "requested component installed, or substitution proposed and confirmed",
    "actual": "Typesense became MiniSearch, then \"search-engine\"; Typesense proper never verifiably present. Cron jobs became a schedule calculator. Bundle build added 14 bundles but no tables; a date column silently became timestamp. Assistant guesses wrong IDs (documents-kit, media-kit, fuzzy-search, calendar, vin do not exist), drops tables, runs out of steps mid-build, context carries across stacks, once contradicted its own change list",
    "evidence": "substitutions and ID guesses as listed, Dec 17; not retested in programs 2–12 (built via agent API, zero substitutions)",
-   "recurrence": "stress test; unproven since | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [20]",
+   "recurrence": "stress test; unproven since | Live tracker Dec 25, 2026: 3 occurrence(s) across programs/widgets/tools [20, 23]",
    "repro": "ask Assistant to build a stack with Typesense and cron jobs; diff requested vs installed",
    "source_defect_ids": [
     "VIR-008"
@@ -562,10 +601,11 @@
    "suggested_fix": "requested-vs-installed diff before applying; confirm before any substitution; exact-name component identity",
    "status": "open",
    "programs": [
-    20
+    20,
+    23
    ],
-   "program_count": 1,
-   "occurrence_count": 2,
+   "program_count": 2,
+   "occurrence_count": 3,
    "contexts": [
     "stress test (Assistant), Dec 17, 2026; not retested in programs 2-12"
    ]
@@ -627,7 +667,7 @@
    "expected": "arithmetic in bindings; derived truth maintained by the flow",
    "actual": "none. Every total/count/balance is a caller-supplied input, only inequality-checked where guards exist. Sharpest case program 4: stock 5, checkout qty 1, final stock 0 not 4, because the patch is the constant {\"stock\": 0} and total_cents copies unit price — any qty/stock other than 1→0 silently writes wrong stock and totals. Program 12: $500 deductible stored and applied nowhere. Program 11: silent WAV transcribed \"[BLANK_AUDIO]\" yet carried word_count=1200 into two priced jobs. No string concatenation either (QR payload cannot compose code|parcel|fee, program 6); no now()/current-time binding (Dec 6, still missing; ingestion time only via row created_at, program 3)",
    "evidence": "as above; capacity/authority/overpay decisions themselves work in-flow ($lt/$gte/$gt), maintenance of the numbers does not",
-   "recurrence": "programs 1, 2, 4, 7, 8, 9, 10, 11, 12 explicitly; design constraint in all 12 | Live tracker Dec 25, 2026: 15 occurrence(s) across programs/widgets/tools [1, 2, 4, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20]",
+   "recurrence": "programs 1, 2, 4, 7, 8, 9, 10, 11, 12 explicitly; design constraint in all 12 | Live tracker Dec 25, 2026: 18 occurrence(s) across programs/widgets/tools [1, 2, 4, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 21, 22, 23]",
    "repro": "try to decrement a stock column inside a flow without caller math",
    "source_defect_ids": [
     "VIR-006",
@@ -658,10 +698,13 @@
     15,
     17,
     18,
-    20
+    20,
+    21,
+    22,
+    23
    ],
-   "program_count": 14,
-   "occurrence_count": 15,
+   "program_count": 17,
+   "occurrence_count": 18,
    "contexts": [
     "tracker build Dec 24: board severity counts cannot compute in-flow; frontend counts select array lengths, occurrence total caller-computed"
    ]
@@ -740,7 +783,7 @@
    "expected": "index reflects current truth; empty index returns 0 hits",
    "actual": "\"entitlement active\" doc remained after revocation (program 2); same-id re-index kept v1 body after revise (program 6) though it replaced correctly in program 10 — inconsistent; empty-index search returned 424 schema error instead of 0 hits (program 11). Revoke/expire/withdraw/move-out removal worked when flows explicitly removed docs (programs 8, 9, 11)",
    "evidence": "as above",
-   "recurrence": "programs 2, 6, 11 (inconsistent replace behavior between 6 and 10 needs explanation) | Live tracker Dec 25, 2026: 7 occurrence(s) across programs/widgets/tools [2, 6, 11, 19, 20]",
+   "recurrence": "programs 2, 6, 11 (inconsistent replace behavior between 6 and 10 needs explanation) | Live tracker Dec 25, 2026: 10 occurrence(s) across programs/widgets/tools [2, 6, 11, 19, 20, 21, 22, 23]",
    "repro": "index, revise same id, search; search a brand-new index",
    "source_defect_ids": [
     "VIR-IT-005",
@@ -755,10 +798,13 @@
     6,
     11,
     19,
-    20
+    20,
+    21,
+    22,
+    23
    ],
-   "program_count": 5,
-   "occurrence_count": 7,
+   "program_count": 8,
+   "occurrence_count": 10,
    "contexts": []
   },
   {
@@ -909,7 +955,7 @@
    "expected": "operation examples reachable; names/inputs guessable or documented in one place",
    "actual": "errors are clear but shapes are unguessable, in every program: catalog.search takes {search} not {query}; saveFlow requires {name, definition}; stack.example does not exist (404 with misleading \"no operation \\\"undefined\\\"\" message); data.list/data.query/stack.insertRow unknown (row inserts are data.insert); inventory.listLocations and humanize.number do not exist; geo.distance wants [lon,lat]; translations `lng`, media-tools `mediaBase64`, speech-to-text `audioBase64`+`consentConfirmed`, input-validation isEmail {email} not {value}; calendar start array-only; cache.delete key pattern rejects \"\"; fail-code allowlist undocumented. Program 12's first journey died at setup on isEmail shape. Playground truncates long errors; operation names unguessable (JWT issue not sign, Casbin enforce not check); component IDs unguessable (python-slugify, calendar-files, vin-decoder)",
    "evidence": "per-program S3 discovery defects in every report, Dec 17–24",
-   "recurrence": "12 of 12 programs; main time sink in stress test | Live tracker Dec 25, 2026: 19 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19]",
+   "recurrence": "12 of 12 programs; main time sink in stress test | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 23]",
    "repro": "pick an unfamiliar component, build from the guide alone",
    "source_defect_ids": [
     "VIR-007",
@@ -945,10 +991,11 @@
     16,
     17,
     18,
-    19
+    19,
+    23
    ],
-   "program_count": 18,
-   "occurrence_count": 19,
+   "program_count": 19,
+   "occurrence_count": 20,
    "contexts": [
     "tracker build Dec 24: humanize input is {value} not {number}/{integer}; data.select default limit 50 discovered by trial (132 occurrences returned 50)"
    ]
@@ -962,7 +1009,7 @@
    "expected": "bounded first-call latency; flow runs show duration",
    "actual": "warm steps mostly 261–1,014ms, but cold first calls and even cold refusals take 10–27s: evidence PDF 12,100ms cold vs 479ms warm (prog 2); compliance export 10,237ms (prog 3); invoice export 16,089ms (prog 4); summary export forbidden path 10,617ms (prog 5); illegal-issue guard 14,345ms (prog 6); Casbin guards 17,885ms and 22,538ms (prog 7); cache set 10,957ms, refused credential issue 10,529ms (prog 8); sign refusal 19,593ms (prog 9); unpaid-badge refusal 11,796ms (prog 10); ingest refusal 26,452ms, publish refusal 24,527ms (prog 11); approve 404 in 14,348ms (prog 12). Flow runs show no duration. Public agent endpoints also slow cold: catalog.search 24.9s after a 30s timeout, A2A 31.5s (Dec 17)",
    "evidence": "timings as listed",
-   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 20 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20]",
+   "recurrence": "12 of 12 programs | Live tracker Dec 25, 2026: 23 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]",
    "repro": "first call per component in a fresh stack; run any flow and look for duration",
    "source_defect_ids": [
     "VIR-003",
@@ -990,10 +1037,13 @@
     17,
     18,
     19,
-    20
+    20,
+    21,
+    22,
+    23
    ],
-   "program_count": 19,
-   "occurrence_count": 20,
+   "program_count": 22,
+   "occurrence_count": 23,
    "contexts": [
     "tracker build Dec 24: first etBoard 4,507ms vs 678-1,310ms warm; etExportSummary 14,351ms cold PDF/storage"
    ]
@@ -1116,7 +1166,7 @@
    "expected": "language choice, confidence score; segment times within audio",
    "actual": "OCR recognizeText takes only imageBase64; language:\"eng\" returns 400 schema error; no confidence — a Spanish invoice is read as English or not at all, empty text indistinguishable blank vs unreadable. Whisper 1-second WAV returned segments [{start:0, end:10, text:\" [BLANK_AUDIO]\"}]; transcribe latency 12,008ms cold / 7,320ms / 6,062ms warm",
    "evidence": "programs 11 and 12, Dec 24",
-   "recurrence": "programs 11, 12 | Live tracker Dec 25, 2026: 3 occurrence(s) across programs/widgets/tools [11, 12, 20]",
+   "recurrence": "programs 11, 12 | Live tracker Dec 25, 2026: 9 occurrence(s) across programs/widgets/tools [11, 12, 20, 21, 22]",
    "repro": "OCR a Spanish invoice; transcribe 1s audio and check segment end",
    "source_defect_ids": [
     "VIR-IC-006",
@@ -1128,10 +1178,12 @@
    "programs": [
     11,
     12,
-    20
+    20,
+    21,
+    22
    ],
-   "program_count": 3,
-   "occurrence_count": 3,
+   "program_count": 5,
+   "occurrence_count": 9,
    "contexts": []
   },
   {
@@ -1143,7 +1195,7 @@
    "expected": "accurate errors; documented rounding; empty slug flagged",
    "actual": "\"Value \\\"pdf\\\" does not exist in \\\"DocumentConverterConvertTextTo\\\" enum. Did you mean the enum value \\\"pptx\\\"?\" (PDF needs PDF Builder/Gotenberg, card does not say). Money add(999999999, 0.001) returns \"$999,999,999.00\", sub-cent silently rounded. Slugify \"\" returns \"\" silently; RTL transliterated, emoji dropped. Corrupt image inspect says \"Input file is missing\" for a provided file. Diagrams graphviz/plantuml only, mermaid rejected at run. Page Metadata requires a URL, no inline HTML. OpenSkill error paths look swapped between teams on invalid mu/sigma",
    "evidence": "as above, Dec 17",
-   "recurrence": "stress test | Live tracker Dec 25, 2026: 1 occurrence(s) (stress/context only)",
+   "recurrence": "stress test | Live tracker Dec 25, 2026: 2 occurrence(s) across programs/widgets/tools [23]",
    "repro": "as listed per item",
    "source_defect_ids": [
     "VIR-022",
@@ -1153,9 +1205,11 @@
    "buyer_impact": "debugging time burned on wrong error messages; silent cent/identifier surprises",
    "suggested_fix": "accurate parser errors; state format support and rounding on cards",
    "status": "open",
-   "programs": [],
-   "program_count": null,
-   "occurrence_count": 1,
+   "programs": [
+    23
+   ],
+   "program_count": 1,
+   "occurrence_count": 2,
    "contexts": [
     "stress test, Dec 17, 2026"
    ]
@@ -1194,7 +1248,7 @@
    "expected": "platform-level audit trail option",
    "actual": "audit/notification completeness depends on every flow remembering to write rows; access-denied logging worked where designed (program 5) but nothing guarantees it",
    "evidence": "design pattern in all 12 program reports",
-   "recurrence": "12 of 12 programs (design observation, not a failure) | Live tracker Dec 25, 2026: 17 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17]",
+   "recurrence": "12 of 12 programs (design observation, not a failure) | Live tracker Dec 25, 2026: 18 occurrence(s) across programs/widgets/tools [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 23]",
    "repro": "omit an audit insert from a flow; no warning",
    "source_defect_ids": [
     "program reports",
@@ -1219,13 +1273,40 @@
     14,
     15,
     16,
-    17
+    17,
+    23
    ],
-   "program_count": 16,
-   "occurrence_count": 17,
+   "program_count": 17,
+   "occurrence_count": 18,
    "contexts": [
     "tracker build Dec 24: audit rows caller-inserted per flow (export summary audits actor 'system'); no platform audit trail used"
    ]
+  },
+  {
+   "id": "VIR-M-031",
+   "severity": "S1",
+   "area": "agent pathway / account-level agent API",
+   "title": "agent pathway incomplete: no account-level agent API (provisioning, Assistant, shelf requests are browser-only)",
+   "tested": "agent access across 23 stacks Dec 17-25, 2026; guide for build key; Assistant/Start/Updates forms; MCP tools/list",
+   "expected": "a human issues one scoped account agent key once; the agent can then create/list/delete stacks, mint/revoke scoped build+client keys, configure components, export/import, submit Assistant wording and shelf repo suggestions and poll their status via API/MCP, with human approval cards for destructive, spending and credential operations and a full audit log naming the agent",
+   "actual": "agent access starts only after a human creates the account, each stack and each key in the browser and hand-copies the build key (23 stacks); guide states a build key cannot manage keys, credentials, people or settings; Assistant text box, Start plan form, suggest-a-repo Updates form (13 submissions Dec 25), billing, export/import, stack delete/rename and drop-table are browser-only; unauthenticated MCP lists only catalog/learn tools, no stack or account tools. The web interface is built for the human, but the agent has no equivalent complete pathway, so vibe-coding with an agent still needs a human babysitting provisioning",
+   "evidence": "guide verbatim: build key can add offerings/define tables/save flows/apply template, cannot manage keys, credentials, people or settings; 23 build keys + every client key browser-created and hand-copied Dec 17-25; 13 repo suggestions submitted only via Updates form Dec 25 11:18-11:23pm PT; MCP tools/list 17 catalog/learn/billing tools, no stack/data/account tool (red-team Dec 25)",
+   "recurrence": "every stack built (23 human key copies) + 13 browser-only repo suggestions Dec 25, 2026 | Live tracker Dec 25, 2026: 3 occurrence(s) across programs/widgets/tools [24]",
+   "repro": "try to provision a new stack, mint a client key, submit a shelf suggestion or check its status using only agent API/MCP with a build key: no capability exists; a human must open the browser",
+   "source_defect_ids": [
+    "agent-access Dec 25",
+    "guide build-key limits",
+    "MCP catalog-only"
+   ],
+   "buyer_impact": "the core promise (AI agent builds your backend in minutes) breaks at provisioning: every new stack, key and shelf request waits on a human in the web interface",
+   "suggested_fix": "scoped account-level agent key (human-issued once) covering stack CRUD, scoped key mint/revoke, component config, export/import, Assistant-as-API (wording -> plan diff -> human approve -> execute) and shelf-request API (submit/poll/webhook); human approval for destructive/spend/credential ops; audit log with agent identity",
+   "status": "open",
+   "programs": [
+    24
+   ],
+   "program_count": 1,
+   "occurrence_count": 3,
+   "contexts": []
   }
  ],
  "occurrences": [
@@ -2342,6 +2423,30 @@
    "observed_on": "2026-12-24"
   },
   {
+   "code": "OCC-AA-001",
+   "finding_id": "VIR-M-031",
+   "program_number": 24,
+   "program_code": "agent-access",
+   "context": "Provisioning browser-only: human created account/each stack/every build+client key and hand-copied keys for 23 stacks; build key cannot manage keys/credentials/people/settings (guide)",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-AA-002",
+   "finding_id": "VIR-M-031",
+   "program_number": 24,
+   "program_code": "agent-access",
+   "context": "Assistant text box, Start plan form and suggest-a-repo Updates form are UI-only: 13 repo suggestions submitted by browser clicks Dec 25, no submit/status API",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-AA-003",
+   "finding_id": "VIR-M-031",
+   "program_number": 24,
+   "program_code": "agent-access",
+   "context": "MCP surface catalog/learn only (17 tools, no stack/data/account tools); billing/export/import/delete/drop-table browser-only",
+   "observed_on": "2026-12-25"
+  },
+  {
    "code": "OCC-BK-001",
    "finding_id": "VIR-M-002",
    "program_number": 14,
@@ -2419,6 +2524,166 @@
    "program_number": 14,
    "program_code": "widget-booking",
    "context": "Phase2 #1 booking widget: audit/notification rows caller-maintained",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Flagsmith createFlag 503 after 75425ms on tool-document-converter",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-002",
+   "finding_id": "VIR-M-008",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Direct data.insert public conversion never auto-indexed; search 0 hits",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-003",
+   "finding_id": "VIR-M-015",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Empty dc-public index search 424 title schema, not 0 hits",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "docDate 2027-02-30 stored on conversion row",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-005",
+   "finding_id": "VIR-M-012",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Caller outputSizeBytes 999999999 stored as 1.0 GB label unchecked",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-006",
+   "finding_id": "VIR-M-004",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Run state/history expose private_note and full base64 inputs",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-007",
+   "finding_id": "VIR-M-022",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Cold gotenberg htmlToPdf 15899ms, first md-to-pdf flow 7991ms vs warm ~500-1500ms",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-008",
+   "finding_id": "VIR-M-027",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Empty markdown converts done with newline output, no empty-input signal",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-009",
+   "finding_id": "VIR-M-027",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "pdf-tools pageCount returns string '1 newline', not a number",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-DC-010",
+   "finding_id": "VIR-M-027",
+   "program_number": 21,
+   "program_code": "tool-document-converter",
+   "context": "Corrupt PDF error leaks PDFSyntaxError internals in message",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-001",
+   "finding_id": "VIR-M-009",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Assistant given exact invoice contract wording replied '(no reply)', added only currency-js/gotenberg/templates/cache, 0 tables 0 flows, usage 110->109",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-002",
+   "finding_id": "VIR-M-002",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Flagsmith createFlag 503 after 75416ms on tool-invoice-generator",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-003",
+   "finding_id": "VIR-M-008",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Direct data.insert invoice DirectInsertZebra never auto-indexed; ivSearch found 0",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-004",
+   "finding_id": "VIR-M-015",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Empty iv-invoices index search 400 title/body schema error, not 0 hits",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-005",
+   "finding_id": "VIR-M-012",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "No flow arithmetic/aggregation/pagination: jq returns text needing currency parseAmount hack; adapter does filter/search/sort/paginate/dashboard; caller sends lineItemsJson+taxRate",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-006",
+   "finding_id": "VIR-M-004",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "ivList/ivGet run state expose private_note SECRET-IV-NOTE in clear on every row",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-007",
+   "finding_id": "VIR-M-022",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Cold ivCreate 3640ms ivPdf 4291ms vs warm list 382-544ms; type-ahead budget borderline",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-008",
+   "finding_id": "VIR-M-021",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Schema discovery trial-and-error: jq json/filter names, templates triple-brace JSON parse error, currency-js vs money naming",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-009",
+   "finding_id": "VIR-M-030",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Caller-maintained nowLabel/paymentCode/privateNote/audit rows; no current-time or server code generation in flows",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-IV-010",
+   "finding_id": "VIR-M-028",
+   "program_number": 23,
+   "program_code": "tool-invoice-generator",
+   "context": "Contract error shape absent: validation is HTTP 400 bad_request not 422 field map; RPC envelope + snake_case rows forced 104-line frontend adapter",
    "observed_on": "2026-12-25"
   },
   {
@@ -2659,6 +2924,86 @@
    "program_number": 15,
    "program_code": "widget-quote-calculator",
    "context": "Phase2 #2 quote widget: audit/notification rows caller-maintained per flow",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-001",
+   "finding_id": "VIR-M-002",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Flagsmith createFlag 503 after 75454ms on tool-qr-studio",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-002",
+   "finding_id": "VIR-M-008",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Direct data.insert public QR code never auto-indexed; manual indexDocuments only",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-003",
+   "finding_id": "VIR-M-015",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Empty qr-public index search 400 title/body schema error, not 0 hits",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-004",
+   "finding_id": "VIR-M-007",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "expiresOn 2027-02-30 stored on QR code row; expiry caller-flagged, no date comparison, no 410 flow error code",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-005",
+   "finding_id": "VIR-M-012",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Caller scan_count jumped 1 to 999 and sizeBytes 999999999 stored as 1.0 GB; no flow arithmetic/length",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-006",
+   "finding_id": "VIR-M-004",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Run state/history expose private_note and WiFi password payload in clear",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-007",
+   "finding_id": "VIR-M-022",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Cold first flows 3282-4680ms (scanner/templates/gotenberg) vs warm ~400-700ms",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-008",
+   "finding_id": "VIR-M-027",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "qr-generator has no color/background/logo styling inputs; schema rejects them",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-009",
+   "finding_id": "VIR-M-027",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "WiFi SSID/password with semicolons unescaped in payload, breaks WIFI: grammar; no escape helper",
+   "observed_on": "2026-12-25"
+  },
+  {
+   "code": "OCC-QR-010",
+   "finding_id": "VIR-M-027",
+   "program_number": 22,
+   "program_code": "tool-qr-studio",
+   "context": "Payload cap 2000 chars schema wording; barcode bad check digit error leaks bwipp internals",
    "observed_on": "2026-12-25"
   },
   {
@@ -2922,8 +3267,8 @@
   "approved": "2026-12-24",
   "map_file": "virit-stack-category-map-dec24.md",
   "stack_allowance": 100,
-  "used": 22,
-  "remaining": 78,
+  "used": 25,
+  "remaining": 75,
   "axes": {
    "shape": [
     "widget",
@@ -3124,6 +3469,38 @@
     "domain": "developer",
     "buyer": "internal",
     "status": "built"
+   },
+   {
+    "code": "T21",
+    "name": "Document converter tool",
+    "shape": "tool",
+    "domain": "operations",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "T22",
+    "name": "QR studio tool",
+    "shape": "tool",
+    "domain": "customer-facing",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "T23",
+    "name": "Invoice generator tool",
+    "shape": "tool",
+    "domain": "money",
+    "buyer": "SMB",
+    "status": "built"
+   },
+   {
+    "code": "AA24",
+    "name": "Agent-access pathway probes",
+    "shape": "automation/agent",
+    "domain": "developer",
+    "buyer": "internal",
+    "status": "built"
    }
   ],
   "allocation": [
@@ -3135,8 +3512,8 @@
    },
    {
     "shape": "tool",
-    "planned_count": 11,
-    "phase": "Phase 2: 5 remaining, Phase 3: 6; OCR built Dec 25",
+    "planned_count": 8,
+    "phase": "Phase 2: 2 remaining (image resizer, CSV cleaner), Phase 3: 6; OCR/converter/QR/invoice built Dec 25",
     "examples": "OCR extractor, document converter, QR studio, invoice generator, image resizer, CSV cleaner, password/ID generator, slug/SEO checker, PDF merge/split, transcript summarizer, unit/money converter, signature pad"
    },
    {
@@ -3256,7 +3633,7 @@
      "domain": "developer",
      "buyer": "developer",
      "group": "tools",
-     "status": "planned",
+     "status": "built",
      "code": "PLAN-08"
     },
     {
@@ -3265,7 +3642,7 @@
      "domain": "developer",
      "buyer": "consumer",
      "group": "tools",
-     "status": "planned",
+     "status": "built",
      "code": "PLAN-09"
     },
     {
@@ -3274,7 +3651,7 @@
      "domain": "money",
      "buyer": "SMB",
      "group": "tools",
-     "status": "planned",
+     "status": "built",
      "code": "PLAN-10"
     },
     {

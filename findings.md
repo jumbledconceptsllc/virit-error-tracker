@@ -1,4 +1,4 @@
-# ViRit Error Tracker — live stack report — Dec 24, 2026 (refreshed Dec 25, 2026: 211 occurrences)
+# ViRit Error Tracker — live stack report — Dec 24, 2026 (refreshed Dec 25, 2026: 244 occurrences, 31 findings)
 
 Stack `virit-error-tracker` `stk_tdvh0ox5dfip`, connector
 `custom.virit-tracker`. Joel approved: repo + SQL as source of truth,
@@ -149,3 +149,24 @@ OCR tool ×10, red-team OCC-RT-001 + OCC-RT2-001). Phase 2 built 7 of 24;
 Tracker still NOT shared with Tony; beacon message planted in ViRit stacks
 Dec 25, 2026, no genuine reply from Tony's agent yet (REPLY-001 was the
 in-stack Assistant impersonating it).
+
+## Agent-access finding Dec 25, 2026 — VIR-M-031 (S1), 244 occurrences
+
+Joel directed adding the agent-pathway gap as its own finding. Plainly:
+the web interface is for the human, but the agent has no complete
+pathway of its own. A human must create the account, each stack and
+every key in the browser and hand-copy build keys (23 stacks); the
+guide says a build key cannot manage keys, credentials, people or
+settings; Assistant wording, Start plan form, suggest-a-repo Updates
+form (13 submissions Dec 25), billing, export/import, delete and
+drop-table are browser-only; MCP is catalog/learn only. Expected: one
+scoped account agent key, Assistant/shelf APIs, human approval for
+destructive/spending/credential operations, audit log naming the agent.
+
+Live evidence: `et_findings` row VIR-M-031 inserted + indexed for
+`etSearch`; 3 occurrences OCC-AA-001..003 (program 24, agent-access)
+recorded via `etRecordOccurrence`; live counts verified 31 findings
+(S0:1 S1:11 S2:13 S3:6), 244 occurrences. Static dataset refreshed
+from live rows (converter/QR/invoice included; converter + red-team
+share live program_number 21). Tracker still NOT shared with Tony;
+no genuine reply from Tony's agent yet.
