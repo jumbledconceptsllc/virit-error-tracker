@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "codex",
+      "name": "Tony & Codex",
+      "description": "Public Practice Area starters with temporary sample data. These are frontends for trying ViRit, not proven ViRit integrations.",
+      "items": [
+        {"name":"Tip splitter","url":"https://testarea.focend.org/projects/01-tip-splitter/"},
+        {"name":"Unit converter","url":"https://testarea.focend.org/projects/02-unit-converter/"},
+        {"name":"Task list","url":"https://testarea.focend.org/projects/03-task-list/"},
+        {"name":"Notebook","url":"https://testarea.focend.org/projects/04-notebook/"},
+        {"name":"Contacts","url":"https://testarea.focend.org/projects/05-contacts/"},
+        {"name":"Reading list","url":"https://testarea.focend.org/projects/06-reading-list/"},
+        {"name":"Expense log","url":"https://testarea.focend.org/projects/07-expense-log/"},
+        {"name":"Label desk","url":"https://testarea.focend.org/projects/08-label-desk/"},
+        {"name":"Fleet sandbox","url":"https://testarea.focend.org/projects/09-fleet-sandbox/"},
+        {"name":"Appointments","url":"https://testarea.focend.org/projects/10-appointments/"},
+        {"name":"Invoice","url":"https://testarea.focend.org/projects/11-invoice/"},
+        {"name":"Support desk","url":"https://testarea.focend.org/projects/12-support-desk/"},
+        {"name":"Mini shop","url":"https://testarea.focend.org/projects/13-mini-shop/"}
+      ],
+      "findings": []
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "description": "Space for public demos and findings when they are ready to share.",
+      "items": [],
+      "findings": []
+    }
+  ]
+}
