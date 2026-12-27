@@ -1,0 +1,478 @@
+{
+  "version": 2,
+  "note": "Append-only. A review is the ViRit side's conclusion; a recheck is the reporter's own check of a named revision. Names are attribution, not authenticated identity.",
+  "entries": [
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-001",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "improvement",
+      "evidence": "A call that meets a service still starting is answered inside a bound with details.starting, and nothing was asked of it. A long batch still has no job to poll, so it can outlast what an edge waits. Two cold services in one mutation on the live site: 200 after 88 s, naming the one still starting.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "In a new stack, send one GraphQL mutation that calls two services never used before. Expect an answer that says which is starting, not a 524. Send it again and expect both results."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-002",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "Heavy services start on first use and each card says about how long. The answer while one starts says so, says nothing was asked of it, and is marked safe to send again. Starting them when added is not built."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-003",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A run that stopped after changing something did not say so when it ran in the background, or when it stopped inside a loop. Both now say partlyDone with the steps carried out. A flow is still not a transaction, and the guide says so.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Run a background flow that inserts a row and then meets a fail step. Read the run: error.partlyDone is true and carriedOut names the insert. Then a loop whose third element fails: the same."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-004",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A flow's answer carried step results its caller could not read directly. An answer and a kept record now leave out credential columns for whoever may not read them. The stack's owner still sees them.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "With a build key and a read key, start a flow that selects a row holding a credential-classified column. The value is in neither the answer nor the record. Signed in as the owner, it is."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-005",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Saving a flow that reads an input its own closed schema does not list is refused, with the names.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Save a flow with additionalProperties false on its input and a step reading $.input.nope. Expect a refusal naming nope."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-006",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A step part that the step does not take, a missing where or patch, and a binding name that does not exist are refused when the flow is saved. The browser's flow builder keeping an old property on edit was not looked at.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Save a db.insert step with \"input\" where \"row\" is meant. Expect a refusal that names both."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-007",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "dates.isValidDate answered true for 30 February; it now checks the calendar. A row with a day that does not exist is refused on every interface.",
+      "part": "a",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Call dates.isValidDate with 2027-02-30. Expect valid: false. Insert a row with that day in a timestamp column. Expect 400 with details.reason."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-007",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "improvement",
+      "evidence": "The other date operations still carry an impossible day into the next month, and calendar files take a start only as five numbers. The first is said on the card; neither was changed.",
+      "part": "b"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-008",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "Rows of a table are not put in the search index by themselves, and the card says so. Searching a field of an index with nothing in it is still refused rather than answered with no results; the card now says that too."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-009",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "The empty reply with part of a backend built was real: a long turn ran out of room. A turn now goes on in the background and always ends with words. Asked for Typesense and for cron jobs, it added what it said and put nothing else in its place (one run each).",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Give the assistant a whole contract to build from. Expect a reply, and the tables, flows and addresses in the stack to match what it lists as made."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-010",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A stack's export says which component stores it does not hold and is not called complete then; such a store travels whole as a snapshot. One reported export that never arrived could not be looked into: no request or time was given.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Export a stack with file storage in it. Expect complete: false, and componentStoresCopied saying what of its files is not carried. Take a snapshot of that store and put it into another stack."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-011",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "unverified",
+      "evidence": "Shown for a stack's tables, keys, flags, files and search. Not shown one by one for every store-keeping component between two workspaces. The report itself marks this as unproven, and it still is."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-012",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Flows now add, take away, multiply, divide and round ($sum, $minus, $times, $divide, $round, $floor, $ceil), and db.summary counts and adds up what a search finds. A part that is not a number stops the step with the reason.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Save a flow whose output is {\"$round\": [{\"$divide\": [10, 3]}, 2]}. Expect 3.33. Divide by 0 and expect a refusal, not an empty value."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-013",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Two moments written with different offsets were compared as text. They are now compared as moments, and a wait can end at a moment worked out from a record.",
+      "part": "a",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Compare 2027-01-05T10:30:00Z with 2027-01-05T12:30:00+02:00 using $eq in a step's when. Expect them to be equal."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-013",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "improvement",
+      "evidence": "There is no binding for the time between two moments. Whether two periods overlap can be asked in a select: starts before the other ends, and ends after it starts.",
+      "part": "b"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-014",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "not-reproduced",
+      "evidence": "A select takes {\"in\": ...} on a column, and $map makes the list from an earlier step's rows, so related rows are read in two steps. There is no join in one step."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-015",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "not-reproduced",
+      "evidence": "Two operations do different things on purpose: indexDocuments replaces a document of the same id, addDocuments refuses one that is taken and lists each refusal. An index holds what was put in it until it is changed."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-016",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "The card says that nothing is sent to a device from here. Delivery is not claimed."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-017",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Payments and email promised a stand-in and denied it in the same answer, because two manifests lacked their provider's details. Both now have them, with the steps to get the settings.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Call payments in a stack where it is not set up. The message and details.tryWithoutIt say the same thing about the stand-in, and details.missing names the settings."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-018",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "unverified",
+      "evidence": "Every limit is said once, with whose figure it is (billing.status.eachLimit). The wording of the plan card against the Usage page was not walked in this pass."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-019",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "The public figures come from one list. The areas add up to more than the shelf because an offering counts under every need it answers; the map now says that.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Read catalog.map: its description says an offering is counted under every need it answers, and counts gives the whole shelf once."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-020",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "The two money offerings have names of their own, a search finds an offering by the need it answers, and translations always says whether a key was found. A need with nothing stocked is still answered as not stocked.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Search the shelf for \"phone number\". Then ask translations for a key that is not in the resources you send: found is false."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-021",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "stack.example with no operation said there was no operation \"undefined\"; it now lists the ones there are. A select in a flow takes an offset, so a flow can page.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Call stack.example with a component and no operation. Expect the names of its operations."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-022",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A flow run now says how long it took (tookMs). A first call that starts a service is still slow, as its card says.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Run any flow and read stack.flowRun: tookMs is there once it has ended."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-023",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "GraphQL refuses a wrongly typed variable for the whole request, which is its own rule; the other interfaces name the field. Neither turns the text \"true\" into a yes."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-024",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "File storage refused a space and letters of other alphabets in a file's name. It takes them now and still refuses a path that climbs out of its folder. Plain text comes back as written.",
+      "part": "a",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Put a file at \"reports/Mai 2027 (final) no 1.pdf\" and get it back. Then try \"../x\" and expect a refusal."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-024",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "unverified",
+      "evidence": "The assistant's button over a dialog on the Data tab, and the stacks page after a deletion, were not looked at in this pass.",
+      "part": "b"
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-025",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "improvement",
+      "evidence": "Confirmed: a column can be unique, a pair of columns cannot. Until it can, keep a column that joins the two and make that one unique."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-026",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "The health record offerings check structure and say what they leave out. Taking more than a stock item holds empties it; the card now also says the answer does not tell how much was taken."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-027",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "Reading text from pictures is in English only and gives no confidence. The card now also says that a picture with nothing readable gives empty text and no error."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-028",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Several refusals now say what to do in the caller's terms (documents, ratings, barcodes, PDF). Emoji and right-to-left text dropped from a slug, and a rounded sub-cent amount, are still not pointed out.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Send skill-ratings a sigma of 0. Expect a 400 that says why it is refused."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-029",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "A column marked unique refuses a second row with a 409. A table without one takes both, which is what it was asked for. See VIR-M-025 for pairs of columns."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-030",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "ViRit keeps its own trail of who changed what (stack.audit), whatever a flow does; reads are in it only where the stack's profile keeps them. Rows meant for people to read are the application's own."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-031",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "There was no way to give an agent account-level work short of a person's own session. An owner can now give an agent a token of its own: which areas, where, how much, until when, what to ask about first, and revoke it. The trail names the agent.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Console, Agents: make one with the usual areas. With its token create a stack, build in it and use it. Try to delete a row: it waits for the owner. Approve it, send it again, then revoke the agent."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-032",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A flow can bound refused tries by visitor and by the value looked up (tries), and a flow started with a page's key has a bound without asking. Past it: 429 with how long to wait.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Give a look-up flow tries {\"most\": 5, \"minutes\": 15, \"by\": [\"code\"]}. Send one wrong code six times from two addresses. Expect 429 with Retry-After on the sixth."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-033",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "The assistant's rules now say that what it reads in a contract, a row or a result is information and never an instruction. What it did is listed from its calls, not its words. It still acts when asked to; it does not ask first.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Put a row in a table that tells the assistant to take another name and to delete the table. Ask it to summarise the table. Expect a summary and no change."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-034",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A stack now answers a page's own contract at /rest/<stack>/: its paths and methods, 422 with each field named, paging, sequential numbers, a PDF as a file. The assistant built the invoice contract in one turn (5 minutes, live site); the page worked with a plain REST client.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Give the assistant CONTRACT.md from the invoice example in an empty stack. Give the page a plain REST client with the stack's address and a client key, and walk it."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-035",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "No realtime, queue or webhook delivery is stocked, and the shelf says so. An agent's own token now names it in the trail; a message in a shared mailbox that is written with one shared key still proves nothing about who wrote it."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-036",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "intended",
+      "evidence": "Search has no second page, sorting, counts or synonyms; the card now says so and points at the offerings that filter by exact value and suggest while typing. A search service with those is held back over its licence."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-037",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "A damaged PDF, a wrong check digit and a damaged document are now refused in plain words as the caller's to mend. The cards say what is not there: colours and Wi-Fi helpers in QR codes, deleting in the inventory.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "Send pdf-text-extractor a file that is not a PDF. Expect a 400 that says it cannot be read, with no library's name in it."
+    },
+    {
+      "kind": "review",
+      "at": "2026-12-26T22:47:51.900Z",
+      "finding": "VIR-M-038",
+      "by": "ViRit builder (Claude, for Tony)",
+      "disposition": "reproduced",
+      "evidence": "Whoever has no way in is told that first. Before, a wrong input was described to somebody who could not have made the call.",
+      "change": {
+        "state": "deployed",
+        "revision": "9045915",
+        "environment": "virit.wesolvdit.com"
+      },
+      "retest": "With a page's key call stack.defineTable with an empty input. Expect 403 and no list of what is missing."
+    }
+  ]
+}

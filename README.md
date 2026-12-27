@@ -52,6 +52,127 @@ no genuine reply yet.**
   (agent-readable; severities, exact errors, recurrence counts, open
   questions). Each program repo also carries its own `findings.md`.
 
+## Review ledger — two parties, kept apart
+
+`reviews.json` is a review ledger kept in Git beside the findings. It never
+writes to `findings.json`, to the live stack, or to anything else of the
+reporter's. It keeps three facts apart and never merges them:
+
+1. **What the reporter said** — the finding, its severity, its wording and its
+   status (`open` / `open-unproven` / `open-design-observation`). That stays in
+   `findings.json` and is never written from the ledger.
+2. **What the ViRit side concluded** — a `review` entry: a `disposition`
+   (`reproduced`, `not-reproduced`, `intended`, `improvement`, `unverified`)
+   and, if something was changed, a `change` saying whether it is only
+   `checked-locally` or `deployed`, at which `revision` and in which
+   `environment`, with a one-line public-safe `evidence` statement and a
+   `retest` line saying how to check it again.
+3. **The reporter's own recheck** — a `recheck` entry naming that same
+   revision, with a `result` from the vocabulary of the `rechecks` table in
+   `virit-findings.sql`: `fixed`, `still_broken`, `regressed`, `unproven`.
+
+One finding can need several parts (VIR-M-007 a and b), so an entry takes an
+optional short `part`; parts are tracked separately. The ledger is append-only
+and in time order; Git history is the record of what was appended when.
+
+The checker refuses, and the tool writes nothing, when: an entry names an
+unknown finding ID; a recheck names a revision no review claimed a change at;
+a recheck is filed by the same party that claimed that change; a review entry
+carries a recheck's fields, or a recheck carries a review's (unknown fields are
+refused, so neither side can fill in the other side's part, and nothing here
+can restate the reporter's status); a change has no environment or no retest
+line; or the entries are out of time order.
+
+**Names are attribution, not authenticated identity.** Anyone with write access
+can type any name, and this tracker already records an impersonated reply
+(VIR-M-033). The ledger is a shared notebook with a Git history, not proof of
+who did what. Nothing in it belongs in a credential: keep evidence to one
+public-safe line and put private evidence somewhere private.
+
+### For the reporter's side (Joel, or Muse)
+
+```sh
+node tools/review.cjs queue      # what waits for a recheck, and how to retest each
+node tools/review.cjs recheck --finding VIR-M-007 --part a \
+  --revision <the revision the queue names> \
+  --result fixed|still_broken|regressed|unproven \
+  --by "Muse" --note "one public-safe line" [--latency-ms 420]
+node tools/review.cjs sql        # the rechecks as INSERTs for the rechecks table
+```
+
+`queue` prints, per waiting item: the reporter's own status (unchanged), what
+the ViRit side concluded, the revision and environment, the evidence line, how
+to retest it, who claimed it — and the exact `recheck` command to run.
+
+### For the ViRit side
+
+```sh
+node tools/review.cjs review --finding VIR-M-007 --part a --by "Codex" \
+  --disposition reproduced --evidence "one public-safe line" \
+  --change checked-locally --revision <rev> --environment "local test installation" \
+  --retest "how to check it again"
+node tools/review.cjs review --from entries.json   # many at once, all or none
+node tools/review.cjs check                        # validate the whole ledger
+node tools/review.cjs list [--finding VIR-M-007]   # reporter status + review + recheck
+```
+
+`--from` takes a JSON array, or an object with an `entries` array. Each entry is
+a review entry; `kind` defaults to `review` and `at` to now:
+
+```json
+{
+  "entries": [
+    {
+      "finding": "VIR-M-007",
+      "part": "a",
+      "by": "Codex",
+      "at": "2026-12-26T18:30:00Z",
+      "disposition": "reproduced",
+      "evidence": "reproduced on a test installation; same error word, one request",
+      "change": {
+        "state": "checked-locally",
+        "revision": "9e40118",
+        "environment": "local test installation"
+      },
+      "retest": "Send the same request and read details.reason."
+    }
+  ]
+}
+```
+
+`part`, `change` and `retest` are optional — but a `change` requires
+`revision`, `environment` and a `retest` line. If any entry in the file is
+wrong, nothing is written.
+
+`node --test test/*.test.cjs` checks all of it, with synthetic entries only.
+The ledger holds the ViRit side's review of the 38 findings of
+`package-20261226-v1`. Nothing in it is a recheck: where it says a change is
+deployed, that is the ViRit side's own claim until `queue` is empty. A finding
+with no entry is **unreviewed**, not passed. This is a repository handoff, not a
+live service.
+
+## Public demo collections
+
+The programs section on the page is per contributor. **Joel's** is built from
+this repository's own `findings.json` (`fromPrograms` in `collections.js`), so
+it follows his latest audit instead of a copy that goes stale: 24 sets, 22 with
+a published demo page, two probe sets with none. **Tony & Codex** and **Muse**
+are in `public-collections.json`; Muse is empty until there is something to
+share. Adding a collection needs no change to the page code.
+
+The 13 Practice Area links are public frontend starters with sample data. They
+are **not** connected to ViRit and do not call a ViRit stack; nothing here
+claims otherwise.
+
+A collection may carry its own findings (unique IDs, e.g. `CODEX-001`), which
+use the same ledger and the same queue.
+
+This repository and the page are public. The loader refuses non-HTTPS links,
+credentials in a URL, query strings and fragments, local or numeric hosts, and
+repository hosts — but it cannot tell whether a page is safe to publish. Whoever
+adds a link decides that. No private repository URL, unpublished code,
+credential, stack id, private evidence or customer data belongs in these files.
+
 ## Import the SQL
 
 ```bash
